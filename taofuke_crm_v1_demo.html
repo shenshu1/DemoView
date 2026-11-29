@@ -1596,50 +1596,133 @@
       }
     ];
 
-    /* ================= 3. 省市区三级联动字典 ================= */
+    /* ================= 3. 省市区三级联动字典（覆盖全国 34 个省级行政区） ================= */
     const PCA_DATA = {
       '广东省': {
-        '深圳市': ['南山区', '福田区', '罗湖区', '宝安区', '龙岗区', '龙华区'],
-        '广州市': ['天河区', '越秀区', '海珠区', '黄埔区', '荔湾区', '番禺区'],
+        '深圳市': ['南山区', '福田区', '罗湖区', '宝安区', '龙岗区', '龙华区', '光明区'],
+        '广州市': ['天河区', '越秀区', '海珠区', '黄埔区', '荔湾区', '番禺区', '白云区'],
         '东莞市': ['松山湖', '南城街道', '东城街道', '长安镇', '虎门镇'],
         '佛山市': ['禅城区', '南海区', '顺德区'],
         '珠海市': ['香洲区', '横琴新区', '金湾区']
       },
       '北京市': {
-        '北京市': ['朝阳区', '海淀区', '西城区', '东城区', '丰台区', '大兴区', '通州区']
+        '北京市': ['朝阳区', '海淀区', '西城区', '东城区', '丰台区', '大兴区', '通州区', '昌平区']
       },
       '上海市': {
-        '上海市': ['浦东新区', '徐汇区', '静安区', '黄浦区', '长宁区', '闵行区', '杨浦区']
+        '上海市': ['浦东新区', '徐汇区', '静安区', '黄浦区', '长宁区', '闵行区', '杨浦区', '普陀区']
+      },
+      '天津市': {
+        '天津市': ['和平区', '河西区', '南开区', '滨海新区', '西青区', '武清区']
+      },
+      '重庆市': {
+        '重庆市': ['渝中区', '江北区', '渝北区', '南岸区', '九龙坡区', '沙坪坝区']
       },
       '浙江省': {
-        '杭州市': ['上城区', '西湖区', '滨江区', '余杭区', '萧山区'],
-        '宁波市': ['鄞州区', '海曙区', '北仑区'],
-        '温州市': ['鹿城区', '龙湾区']
+        '杭州市': ['上城区', '西湖区', '滨江区', '余杭区', '萧山区', '拱墅区'],
+        '宁波市': ['鄞州区', '海曙区', '北仑区', '江北区'],
+        '温州市': ['鹿城区', '龙湾区', '瓯海区']
       },
       '江苏省': {
-        '南京市': ['鼓楼区', '建邺区', '玄武区', '江宁区'],
-        '苏州市': ['工业园区', '姑苏区', '高新区', '昆山市'],
+        '南京市': ['鼓楼区', '建邺区', '玄武区', '江宁区', '栖霞区'],
+        '苏州市': ['工业园区', '姑苏区', '高新区', '昆山市', '吴中区'],
         '无锡市': ['滨湖区', '新吴区', '梁溪区']
       },
       '四川省': {
-        '成都市': ['高新区', '锦江区', '武侯区', '天府新区', '青羊区']
+        '成都市': ['高新区', '锦江区', '武侯区', '天府新区', '青羊区', '成华区'],
+        '绵阳市': ['涪城区', '游仙区']
       },
       '湖北省': {
-        '武汉市': ['武昌区', '江汉区', '洪山区', '青山区', '东湖高新区']
+        '武汉市': ['武昌区', '江汉区', '洪山区', '青山区', '东湖高新区', '汉阳区'],
+        '宜昌市': ['西陵区', '伍家岗区']
       },
       '福建省': {
-        '厦门市': ['思明区', '湖里区', '集美区'],
-        '福州市': ['鼓楼区', '台江区', '仓山区']
+        '厦门市': ['思明区', '湖里区', '集美区', '海沧区'],
+        '福州市': ['鼓楼区', '台江区', '仓山区'],
+        '泉州市': ['丰泽区', '鲤城区']
       },
       '湖南省': {
-        '长沙市': ['岳麓区', '天心区', '芙蓉区', '开福区', '雨花区']
+        '长沙市': ['岳麓区', '天心区', '芙蓉区', '开福区', '雨花区'],
+        '株洲市': ['天元区', '芦淞区']
       },
       '山东省': {
-        '青岛市': ['市南区', '崂山区', '黄岛区'],
-        '济南市': ['历下区', '市中区', '高新区']
+        '青岛市': ['市南区', '崂山区', '黄岛区', '市北区'],
+        '济南市': ['历下区', '市中区', '高新区', '历城区']
       },
       '陕西省': {
-        '西安市': ['雁塔区', '高新区', '碑林区', '未央区']
+        '西安市': ['雁塔区', '高新区', '碑林区', '未央区', '经开区']
+      },
+      '安徽省': {
+        '合肥市': ['蜀山区', '包河区', '庐阳区', '高新区'],
+        '芜湖市': ['镜湖区', '弋江区']
+      },
+      '河南省': {
+        '郑州市': ['金水区', '郑东新区', '中原区', '高新区'],
+        '洛阳市': ['洛龙区', '西工区']
+      },
+      '河北省': {
+        '石家庄市': ['裕华区', '长安区', '桥西区'],
+        '唐山市': ['路南区', '路北区']
+      },
+      '江西省': {
+        '南昌市': ['红谷滩区', '东湖区', '西湖区', '高新区'],
+        '赣州市': ['章贡区', '南康区']
+      },
+      '辽宁省': {
+        '沈阳市': ['和平区', '沈河区', '浑南区', '铁西区'],
+        '大连市': ['中山区', '沙河口区', '高新园区']
+      },
+      '吉林省': {
+        '长春市': ['朝阳区', '南关区', '净月高新区']
+      },
+      '黑龙江省': {
+        '哈尔滨市': ['南岗区', '道里区', '松北区']
+      },
+      '山西省': {
+        '太原市': ['小店区', '迎泽区', '万柏林区']
+      },
+      '广西壮族自治区': {
+        '南宁市': ['青秀区', '良庆区', '西乡塘区'],
+        '柳州市': ['城中区', '鱼峰区']
+      },
+      '云南省': {
+        '昆明市': ['五华区', '盘龙区', '官渡区', '西山区']
+      },
+      '贵州省': {
+        '贵阳市': ['观山湖区', '南明区', '云岩区']
+      },
+      '海南省': {
+        '海口市': ['龙华区', '美兰区', '秀英区'],
+        '三亚市': ['吉阳区', '天涯区']
+      },
+      '甘肃省': {
+        '兰州市': ['城关区', '七里河区', '安宁区']
+      },
+      '青海省': {
+        '西宁市': ['城西区', '城中区', '城东区']
+      },
+      '内蒙古自治区': {
+        '呼和浩特市': ['赛罕区', '新城区', '回民区']
+      },
+      '宁夏回族自治区': {
+        '银川市': ['金凤区', '兴庆区', '西夏区']
+      },
+      '新疆维吾尔自治区': {
+        '乌鲁木齐市': ['天山区', '沙依巴克区', '高新区']
+      },
+      '西藏自治区': {
+        '拉萨市': ['城关区', '堆龙德庆区']
+      },
+      '香港特别行政区': {
+        '香港岛': ['中环', '湾仔', '铜锣湾'],
+        '九龙': ['尖沙咀', '观塘', '旺角']
+      },
+      '澳门特别行政区': {
+        '澳门半岛': ['花地玛堂区', '大堂区'],
+        '离岛': ['路氹城', '氹仔']
+      },
+      '台湾省': {
+        '台北市': ['信义区', '大安区', '中山区'],
+        '新北市': ['板桥区', '中和区']
       }
     };
 
@@ -2598,19 +2681,74 @@
     let activePopupId = null;
     const rangePickerStates = {}; // pickerKey -> { viewYear, viewMonth, tempStart, hoverDate }
 
-    function closeAllPopups() {
+    function closeAllPopups(skipHalfPickReRender = false) {
       document.querySelectorAll('.ant-dropdown-popup.open, .ant-picker-range-popup.open, .cascader-popup.open, .role-switcher-popup.open').forEach(el => {
         el.classList.remove('open');
+        if (el.dataset.dynamicPos === '1') {
+          el.style.position = '';
+          el.style.top = '';
+          el.style.left = '';
+          el.style.right = '';
+          el.style.bottom = '';
+          el.style.minWidth = '';
+          el.style.zIndex = '';
+          delete el.dataset.dynamicPos;
+        }
       });
       document.querySelectorAll('.ant-select-trigger.active').forEach(el => {
         el.classList.remove('active');
       });
+      let hadHalfPick = false;
+      Object.keys(rangePickerStates).forEach(k => {
+        if (rangePickerStates[k] && rangePickerStates[k].pickingFirst) {
+          rangePickerStates[k].pickingFirst = null;
+          hadHalfPick = true;
+        }
+      });
       activePopupId = null;
+      if (hadHalfPick && !skipHalfPickReRender) {
+        if (state.route === 'customer' && (state.customerSubView === 'create' || state.customerSubView === 'edit')) {
+          syncCustomerFormDOMToDraft();
+        }
+        renderApp();
+      }
     }
 
     document.addEventListener('click', () => {
       closeAllPopups();
     });
+
+    function adjustPopupPlacement(popup, trigger) {
+      if (!popup) return;
+      if (popup.closest('.ant-modal-card') && trigger) {
+        const tRect = trigger.getBoundingClientRect();
+        popup.style.position = 'fixed';
+        popup.style.minWidth = tRect.width + 'px';
+        popup.style.left = tRect.left + 'px';
+        popup.style.right = 'auto';
+        popup.style.top = (tRect.bottom + 4) + 'px';
+        popup.style.zIndex = '2600';
+        popup.dataset.dynamicPos = '1';
+        const pRect = popup.getBoundingClientRect();
+        if (pRect.bottom > window.innerHeight - 12 && tRect.top - pRect.height - 4 >= 12) {
+          popup.style.top = (tRect.top - pRect.height - 4) + 'px';
+        }
+        if (pRect.right > window.innerWidth - 12) {
+          popup.style.left = Math.max(12, window.innerWidth - pRect.width - 12) + 'px';
+        }
+        return;
+      }
+      const rect = popup.getBoundingClientRect();
+      if (rect.right > window.innerWidth - 12) {
+        popup.style.left = 'auto';
+        popup.style.right = '0';
+        popup.dataset.dynamicPos = '1';
+      } else if (rect.left < 12) {
+        popup.style.right = 'auto';
+        popup.style.left = '0';
+        popup.dataset.dynamicPos = '1';
+      }
+    }
 
     function togglePopup(e, popupId, triggerId) {
       if (e) e.stopPropagation();
@@ -2618,10 +2756,11 @@
       const trigger = triggerId ? document.getElementById(triggerId) : null;
       if (!popup) return;
       const wasOpen = popup.classList.contains('open');
-      closeAllPopups();
+      closeAllPopups(true);
       if (!wasOpen) {
         popup.classList.add('open');
         if (trigger) trigger.classList.add('active');
+        adjustPopupPlacement(popup, trigger);
         activePopupId = popupId;
       }
     }
@@ -2817,6 +2956,7 @@
       const t = triggerId ? document.getElementById(triggerId) : null;
       if (p) {
         p.classList.add('open');
+        adjustPopupPlacement(p, t);
         activePopupId = popupId;
       }
       if (t) t.classList.add('active');
@@ -2844,12 +2984,15 @@
       const card = document.getElementById('globalModalCard');
       card.style.width = width + 'px';
       document.getElementById('globalModalTitle').textContent = title;
-      document.getElementById('globalModalBody').innerHTML = bodyHtml;
+      const bodyEl = document.getElementById('globalModalBody');
+      bodyEl.innerHTML = bodyHtml;
+      bodyEl.onscroll = () => closeAllPopups(true);
       document.getElementById('globalModalFooter').innerHTML = footerHtml;
       mask.classList.add('open');
     }
 
     function closeModal() {
+      closeAllPopups(true);
       document.getElementById('globalModalMask').classList.remove('open');
     }
 
@@ -2906,6 +3049,7 @@
     }
 
     function onPermissionsUpdated(keepRolePopupOpen = false) {
+      closeModal();
       // 校验当前路由是否仍有访问权限，无权限则自动回退至首个有权限的菜单
       const routePermMap = {
         wb_personal: 'menu.wb.personal',
@@ -2925,6 +3069,38 @@
           state.poolSubView = 'list';
         }
       }
+
+      // 校验客户管理子页面操作权限与数据权限边界，防止切换角色后残留越权客户草稿或详情
+      const selectableOwners = getSelectablePrivateOwners();
+      if (state.route === 'customer') {
+        if (state.customerSubView === 'create') {
+          if (!hasPerm('cust.create') || selectableOwners.length === 0) {
+            state.customerSubView = 'list';
+          } else if (state.customerForm) {
+            syncCustomerFormDOMToDraft();
+            if (!selectableOwners.some(o => o.id === state.customerForm.ownerId)) {
+              const fallbackOwner = selectableOwners.find(o => o.id === CURRENT_USER_ID) || selectableOwners[0];
+              state.customerForm.ownerId = fallbackOwner.id;
+              state.customerForm.ownerName = fallbackOwner.name;
+            }
+          }
+        } else if (state.customerSubView === 'edit') {
+          const cust = state.customers.find(c => c.id === state.activeCustomerId && !c.deleted);
+          if (!hasPerm('cust.edit') || !cust || !isCustomerInPrivateScope(cust)) {
+            state.customerSubView = 'list';
+          }
+        } else if (state.customerSubView === 'detail') {
+          const cust = state.customers.find(c => c.id === state.activeCustomerId && !c.deleted);
+          if (!cust || !isCustomerInPrivateScope(cust)) {
+            state.customerSubView = 'list';
+          }
+        }
+      }
+      if (state.importModalState && selectableOwners.length > 0 && !selectableOwners.some(o => o.id === state.importModalState.ownerId)) {
+        const fallbackOwner = selectableOwners.find(o => o.id === CURRENT_USER_ID) || selectableOwners[0];
+        state.importModalState.ownerId = fallbackOwner.id;
+      }
+
       // 同步清理越权的工作台部门/负责人筛选与列表勾选项
       const scope = getPrivateDataScope();
       if (scope === 'TEAM') {
@@ -2947,7 +3123,8 @@
     }
 
     function navigateTo(route, resetSubView = true) {
-      closeAllPopups();
+      closeModal();
+      closeAllPopups(true);
       hideChartTooltip();
       state.route = route;
       if (resetSubView) {
@@ -3341,7 +3518,7 @@
           })}
           <span style="display:inline-flex;align-items:center;">
             跳至
-            <input class="page-jumper-input" type="number" min="1" max="${totalPages}" onkeydown="if(event.key==='Enter') onPaginationInputJump('${id}', this.value)" onblur="if(this.value) onPaginationInputJump('${id}', this.value)" />
+            <input class="page-jumper-input" type="number" min="1" max="${totalPages}" onkeydown="if(event.key==='Enter'){event.preventDefault();onPaginationInputJump('${id}', this.value);}" onchange="if(this.value) onPaginationInputJump('${id}', this.value)" />
             页
           </span>
         </div>
@@ -3439,6 +3616,7 @@
         state.custFilter.stages = [extra.stage];
       }
 
+      state.custFilterCollapsed = false;
       state.custPage = 1;
       state.custSelectedIds.clear();
       state.route = 'customer';
@@ -3475,7 +3653,8 @@
     // 图表1：客户阶段分布（横向条形图，点击柱条跳转对应阶段）
     function buildStageBarChartSvg(list) {
       const counts = STAGES.map(st => list.filter(c => c.stage === st).length);
-      const maxVal = Math.max(4, ...counts);
+      const rawMax = Math.max(0, ...counts);
+      const axisMax = Math.max(4, Math.ceil(rawMax / 4) * 4);
       const total = list.length;
       const barColors = ['#1B9AEE', '#36CFC9', '#597EF7', '#9254DE', '#FA8C16', '#52C41A'];
 
@@ -3484,10 +3663,10 @@
       const plotW = svgW - leftPad - rightPad;
 
       let bars = '';
-      // 刻度参考线
+      // 刻度参考线（axisMax 恒为 4 的整数倍，确保刻度与柱长 100% 线性对齐）
       for (let i = 0; i <= 4; i++) {
         const x = leftPad + (plotW * i) / 4;
-        const tickVal = Math.round((maxVal * i) / 4);
+        const tickVal = (axisMax * i) / 4;
         bars += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + rowH * 6 - 8}" stroke="#F0F0F0" stroke-dasharray="3,3" />`;
         bars += `<text x="${x}" y="${svgH - 4}" text-anchor="middle" fill="rgba(0,0,0,0.45)" font-size="11">${tickVal}</text>`;
       }
@@ -3495,7 +3674,7 @@
       STAGES.forEach((st, idx) => {
         const cnt = counts[idx];
         const y = topPad + idx * rowH;
-        const barW = cnt === 0 ? 3 : Math.max(8, (cnt / maxVal) * plotW);
+        const barW = cnt === 0 ? 3 : Math.max(6, (cnt / axisMax) * plotW);
         const pct = total > 0 ? ((cnt / total) * 100).toFixed(1) : '0.0';
         const tipHtml = `${st}：<strong>${cnt}</strong> 家（占比 ${pct}%）`;
 
@@ -3532,8 +3711,8 @@
         });
       }
 
-      const maxVal = Math.max(4, ...months.map(m => Math.max(m.newCount, m.dealCount)));
-      const yMax = Math.ceil(maxVal / 2) * 2;
+      const rawMax = Math.max(0, ...months.map(m => Math.max(m.newCount, m.dealCount)));
+      const yMax = Math.max(4, Math.ceil(rawMax / 4) * 4);
       const svgW = 480, svgH = 232;
       const leftPad = 38, rightPad = 20, topPad = 28, bottomPad = 30;
       const plotW = svgW - leftPad - rightPad;
@@ -4001,12 +4180,24 @@
     }
 
     function renderCustomerModule() {
-      if (state.customerSubView === 'create' || state.customerSubView === 'edit') {
+      if (state.customerSubView === 'create') {
+        if (!hasPerm('cust.create')) {
+          state.customerSubView = 'list';
+          return renderCustomerListView();
+        }
+        return renderCustomerFormView();
+      }
+      if (state.customerSubView === 'edit') {
+        const cust = state.customers.find(c => c.id === state.activeCustomerId && !c.deleted);
+        if (!hasPerm('cust.edit') || !cust || !isCustomerInPrivateScope(cust)) {
+          state.customerSubView = 'list';
+          return renderCustomerListView();
+        }
         return renderCustomerFormView();
       }
       if (state.customerSubView === 'detail') {
         const cust = state.customers.find(c => c.id === state.activeCustomerId && !c.deleted);
-        if (!cust) {
+        if (!cust || !isCustomerInPrivateScope(cust)) {
           state.customerSubView = 'list';
           return renderCustomerListView();
         }
@@ -4237,7 +4428,10 @@
     }
 
     function openCreateCustomerView() {
+      if (!hasPerm('cust.create')) return;
       const curUser = getCurrentUser();
+      const selectableOwners = getSelectablePrivateOwners();
+      const defaultOwner = selectableOwners.find(o => o.id === curUser.id) || selectableOwners[0] || curUser;
       delete cascaderTemp['custFormAddr'];
       state.customerForm = {
         mode: 'create',
@@ -4249,15 +4443,15 @@
         city: '',
         district: '',
         detailAddress: '',
-        source: '网络推广',
+        source: '',
         sourceOther: '',
-        nature: '大型集团',
+        nature: '',
         natureOther: '',
         stage: '初步了解',
-        contacts: [{ name: '', gender: '男', phone: '', email: '', title: '' }],
+        contacts: [{ name: '', gender: '', phone: '', email: '', title: '' }],
         requirement: '',
-        ownerId: curUser.id,
-        ownerName: curUser.name,
+        ownerId: defaultOwner.id,
+        ownerName: defaultOwner.name,
         creatorName: curUser.name,
         createdAt: '提交后自动生成',
         lastFollowUpAt: '-'
@@ -4268,8 +4462,9 @@
     }
 
     function openEditCustomerView(custId) {
+      if (!hasPerm('cust.edit')) return;
       const cust = state.customers.find(c => c.id === custId && !c.deleted);
-      if (!cust) return;
+      if (!cust || !isCustomerInPrivateScope(cust)) return;
       delete cascaderTemp['custFormAddr'];
       state.customerForm = {
         mode: 'edit',
@@ -4295,7 +4490,7 @@
         lastFollowUpAt: cust.lastFollowUpAt || '-'
       };
       if (state.customerForm.contacts.length === 0) {
-        state.customerForm.contacts.push({ name: '', gender: '男', phone: '', email: '', title: '' });
+        state.customerForm.contacts.push({ name: '', gender: '', phone: '', email: '', title: '' });
       }
       state.customerFormErrors = {};
       state.activeCustomerId = cust.id;
@@ -4320,6 +4515,85 @@
         const ce = getVal(`cf_ct_email_${idx}`); if (ce !== null) ct.email = ce;
         const cti = getVal(`cf_ct_title_${idx}`); if (cti !== null) ct.title = cti;
       });
+    }
+
+    // 表单输入实时局部更新（不触发全量 renderApp，确保点击按钮或下拉永不吞事件）
+    function onCustFieldInput(field, val, idx = -1) {
+      const f = state.customerForm;
+      if (!f) return;
+      const errs = state.customerFormErrors || {};
+
+      const clearErrNode = (errKey, inputId, errDomId) => {
+        if (errs[errKey]) {
+          delete errs[errKey];
+          const inp = document.getElementById(inputId);
+          if (inp) {
+            inp.classList.remove('input-error');
+            const wrap = inp.closest('.edit-form-item');
+            if (wrap) wrap.classList.remove('has-error');
+          }
+          const errEl = document.getElementById(errDomId);
+          if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+        }
+      };
+
+      if (field === 'companyName') {
+        f.companyName = val;
+        if (val.trim().length > 0 && val.trim().length <= 50) {
+          clearErrNode('companyName', 'cf_companyName', 'cf_err_companyName');
+        }
+        const warnEl = document.getElementById('cf_warn_companyName');
+        if (warnEl) {
+          const isDup = !errs.companyName && checkDraftDuplicateWarn('companyName', val);
+          warnEl.textContent = isDup ? '已存在相同公司名称的客户记录' : '';
+          warnEl.style.display = isDup ? 'block' : 'none';
+        }
+      } else if (field === 'creditCode') {
+        f.creditCode = val;
+        if (!val.trim() || /^[0-9A-Za-z]{18}$/.test(val.trim())) {
+          clearErrNode('creditCode', 'cf_creditCode', 'cf_err_creditCode');
+        }
+        const warnEl = document.getElementById('cf_warn_creditCode');
+        if (warnEl) {
+          const isDup = !errs.creditCode && checkDraftDuplicateWarn('creditCode', val);
+          warnEl.textContent = isDup ? '已存在相同统一信用代码的客户记录' : '';
+          warnEl.style.display = isDup ? 'block' : 'none';
+        }
+      } else if (field === 'detailAddress') {
+        f.detailAddress = val;
+        if (val.length <= 100) clearErrNode('detailAddress', 'cf_detailAddress', 'cf_err_detailAddress');
+      } else if (field === 'sourceOther') {
+        f.sourceOther = val;
+        if (val.trim().length > 0 && val.trim().length <= 20) clearErrNode('sourceOther', 'cf_sourceOther', 'cf_err_sourceOther');
+      } else if (field === 'natureOther') {
+        f.natureOther = val;
+        if (val.trim().length > 0 && val.trim().length <= 20) clearErrNode('natureOther', 'cf_natureOther', 'cf_err_natureOther');
+      } else if (field === 'requirement') {
+        f.requirement = val;
+        const cntEl = document.getElementById('cfReqCount');
+        if (cntEl) cntEl.textContent = val.length + '/500';
+        if (val.length <= 500) clearErrNode('requirement', 'cf_requirement', 'cf_err_requirement');
+      } else if (idx >= 0 && f.contacts[idx]) {
+        if (field === 'ct_name') {
+          f.contacts[idx].name = val;
+          if (val.trim().length > 0 && val.trim().length <= 20) clearErrNode(`ct_name_${idx}`, `cf_ct_name_${idx}`, `cf_err_ct_name_${idx}`);
+        } else if (field === 'ct_phone') {
+          f.contacts[idx].phone = val;
+          if (isValidPhone(val)) clearErrNode(`ct_phone_${idx}`, `cf_ct_phone_${idx}`, `cf_err_ct_phone_${idx}`);
+          const warnEl = document.getElementById(`cf_warn_phone_${idx}`);
+          if (warnEl) {
+            const isDup = !errs[`ct_phone_${idx}`] && checkDraftDuplicateWarn('phone', val);
+            warnEl.textContent = isDup ? '已存在相同联系电话记录' : '';
+            warnEl.style.display = isDup ? 'block' : 'none';
+          }
+        } else if (field === 'ct_email') {
+          f.contacts[idx].email = val;
+          if (isValidEmail(val)) clearErrNode(`ct_email_${idx}`, `cf_ct_email_${idx}`, `cf_err_ct_email_${idx}`);
+        } else if (field === 'ct_title') {
+          f.contacts[idx].title = val;
+          if (val.length <= 20) clearErrNode(`ct_title_${idx}`, `cf_ct_title_${idx}`, `cf_err_ct_title_${idx}`);
+        }
+      }
     }
 
     // 根据公司名称模拟回填 18 位统一社会信用代码
@@ -4359,7 +4633,7 @@
 
     function addContactRow() {
       syncCustomerFormDOMToDraft();
-      state.customerForm.contacts.push({ name: '', gender: '男', phone: '', email: '', title: '' });
+      state.customerForm.contacts.push({ name: '', gender: '', phone: '', email: '', title: '' });
       renderApp();
     }
 
@@ -4460,7 +4734,9 @@
       }));
 
       if (f.mode === 'create') {
-        const ownerEmp = state.employees.find(e => e.id === f.ownerId) || curUser;
+        if (!hasPerm('cust.create')) return;
+        const allowedOwners = getSelectablePrivateOwners();
+        const ownerEmp = allowedOwners.find(e => e.id === f.ownerId) || allowedOwners.find(e => e.id === curUser.id) || allowedOwners[0] || curUser;
         const newCode = generateNextCustomerCode();
         const newCust = {
           id: 'cust_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -4499,8 +4775,13 @@
         renderApp();
         showToast('客户创建成功');
       } else {
-        const cust = state.customers.find(c => c.id === f.id);
-        if (!cust) return;
+        if (!hasPerm('cust.edit')) return;
+        const cust = state.customers.find(c => c.id === f.id && !c.deleted);
+        if (!cust || !isCustomerInPrivateScope(cust)) {
+          state.customerSubView = 'list';
+          renderApp();
+          return;
+        }
         const diffLogs = [];
         const recordDiff = (fieldLabel, oldV, newV) => {
           if ((oldV || '') !== (newV || '')) {
@@ -4538,8 +4819,9 @@
 
         if (prevStage !== '签约付款' && f.stage === '签约付款') {
           cust.dealAt = nowStr;
-        } else if (f.stage !== '签约付款') {
+        } else if (prevStage === '签约付款' && f.stage !== '签约付款') {
           cust.dealAt = '';
+          cust.ownerAssignedAt = nowStr;
         }
 
         if (diffLogs.length > 0) {
@@ -4607,8 +4889,9 @@
               <label><span class="req-star">*</span>公司名称</label>
               <div class="edit-form-control">
                 <input class="ant-input" id="cf_companyName" maxlength="60" value="${escapeHtml(f.companyName)}" placeholder="请输入公司全称（50字以内）"
-                       oninput="state.customerForm.companyName=this.value" onblur="syncCustomerFormDOMToDraft();renderApp();" />
-                ${errs.companyName ? `<div class="field-error-msg">${escapeHtml(errs.companyName)}</div>` : (nameDup ? `<div class="field-warn-msg">命中存量同名客户，保存后将自动标记橙色「重复」标识</div>` : '')}
+                       oninput="onCustFieldInput('companyName', this.value)" />
+                <div class="field-error-msg" id="cf_err_companyName" style="${errs.companyName ? '' : 'display:none;'}">${escapeHtml(errs.companyName || '')}</div>
+                <div class="field-warn-msg" id="cf_warn_companyName" style="${!errs.companyName && nameDup ? '' : 'display:none;'}">${!errs.companyName && nameDup ? '已存在相同公司名称的客户记录' : ''}</div>
               </div>
             </div>
 
@@ -4617,10 +4900,11 @@
               <div class="edit-form-control">
                 <div class="inline-input-group">
                   <input class="ant-input" id="cf_creditCode" maxlength="18" value="${escapeHtml(f.creditCode)}" placeholder="请输入18位统一社会信用代码"
-                         oninput="state.customerForm.creditCode=this.value" onblur="syncCustomerFormDOMToDraft();renderApp();" />
+                         oninput="onCustFieldInput('creditCode', this.value)" />
                   <button type="button" class="ant-btn ant-btn-default" onclick="autoFillCreditCode()">获 取</button>
                 </div>
-                ${errs.creditCode ? `<div class="field-error-msg">${escapeHtml(errs.creditCode)}</div>` : (codeDup ? `<div class="field-warn-msg">命中存量相同统一信用代码，保存后将自动标记橙色「重复」标识</div>` : '')}
+                <div class="field-error-msg" id="cf_err_creditCode" style="${errs.creditCode ? '' : 'display:none;'}">${escapeHtml(errs.creditCode || '')}</div>
+                <div class="field-warn-msg" id="cf_warn_creditCode" style="${!errs.creditCode && codeDup ? '' : 'display:none;'}">${!errs.creditCode && codeDup ? '已存在相同统一信用代码的客户记录' : ''}</div>
               </div>
             </div>
 
@@ -4648,8 +4932,8 @@
               <label>详细地址</label>
               <div class="edit-form-control">
                 <input class="ant-input" id="cf_detailAddress" maxlength="110" value="${escapeHtml(f.detailAddress)}" placeholder="请输入街道、门牌楼层等详细地址（100字以内）"
-                       oninput="state.customerForm.detailAddress=this.value" />
-                ${errs.detailAddress ? `<div class="field-error-msg">${escapeHtml(errs.detailAddress)}</div>` : ''}
+                       oninput="onCustFieldInput('detailAddress', this.value)" />
+                <div class="field-error-msg" id="cf_err_detailAddress" style="${errs.detailAddress ? '' : 'display:none;'}">${escapeHtml(errs.detailAddress || '')}</div>
               </div>
             </div>
 
@@ -4662,6 +4946,7 @@
                       id: 'cfSource',
                       value: f.source,
                       options: SOURCES.map(s => ({ value: s, label: s })),
+                      placeholder: '请选择客户来源',
                       error: Boolean(errs.source),
                       onChange: (val) => { syncCustomerFormDOMToDraft(); f.source = val; delete errs.source; delete errs.sourceOther; renderApp(); }
                     })}
@@ -4669,11 +4954,12 @@
                   ${f.source === '其他' ? `
                     <div style="flex:1.2;">
                       <input class="ant-input ${errs.sourceOther ? 'input-error' : ''}" id="cf_sourceOther" maxlength="25" value="${escapeHtml(f.sourceOther)}" placeholder="请输入具体来源（必填，20字以内）"
-                             oninput="state.customerForm.sourceOther=this.value" />
+                             oninput="onCustFieldInput('sourceOther', this.value)" />
                     </div>
                   ` : ''}
                 </div>
-                ${errs.sourceOther ? `<div class="field-error-msg">${escapeHtml(errs.sourceOther)}</div>` : ''}
+                ${errs.source ? `<div class="field-error-msg">${escapeHtml(errs.source)}</div>` : ''}
+                <div class="field-error-msg" id="cf_err_sourceOther" style="${errs.sourceOther ? '' : 'display:none;'}">${escapeHtml(errs.sourceOther || '')}</div>
               </div>
             </div>
 
@@ -4686,6 +4972,7 @@
                       id: 'cfNature',
                       value: f.nature,
                       options: NATURES.map(n => ({ value: n, label: n })),
+                      placeholder: '请选择企业性质',
                       error: Boolean(errs.nature),
                       onChange: (val) => { syncCustomerFormDOMToDraft(); f.nature = val; delete errs.nature; delete errs.natureOther; renderApp(); }
                     })}
@@ -4693,11 +4980,12 @@
                   ${f.nature === '其他' ? `
                     <div style="flex:1.2;">
                       <input class="ant-input ${errs.natureOther ? 'input-error' : ''}" id="cf_natureOther" maxlength="25" value="${escapeHtml(f.natureOther)}" placeholder="请输入具体企业性质（必填，20字以内）"
-                             oninput="state.customerForm.natureOther=this.value" />
+                             oninput="onCustFieldInput('natureOther', this.value)" />
                     </div>
                   ` : ''}
                 </div>
-                ${errs.natureOther ? `<div class="field-error-msg">${escapeHtml(errs.natureOther)}</div>` : ''}
+                ${errs.nature ? `<div class="field-error-msg">${escapeHtml(errs.nature)}</div>` : ''}
+                <div class="field-error-msg" id="cf_err_natureOther" style="${errs.natureOther ? '' : 'display:none;'}">${escapeHtml(errs.natureOther || '')}</div>
               </div>
             </div>
 
@@ -4711,6 +4999,7 @@
                   error: Boolean(errs.stage),
                   onChange: (val) => { syncCustomerFormDOMToDraft(); f.stage = val; delete errs.stage; renderApp(); }
                 })}
+                ${errs.stage ? `<div class="field-error-msg">${escapeHtml(errs.stage)}</div>` : ''}
               </div>
             </div>
 
@@ -4754,31 +5043,35 @@
                           <tr>
                             <td style="vertical-align:top;">
                               <input class="ant-input ${errs[`ct_name_${idx}`] ? 'input-error' : ''}" id="cf_ct_name_${idx}" value="${escapeHtml(ct.name)}" placeholder="姓名(≤20字)"
-                                     oninput="state.customerForm.contacts[${idx}].name=this.value" />
-                              ${errs[`ct_name_${idx}`] ? `<div class="field-error-msg">${errs[`ct_name_${idx}`]}</div>` : ''}
+                                     oninput="onCustFieldInput('ct_name', this.value, ${idx})" />
+                              <div class="field-error-msg" id="cf_err_ct_name_${idx}" style="${errs[`ct_name_${idx}`] ? '' : 'display:none;'}">${escapeHtml(errs[`ct_name_${idx}`] || '')}</div>
                             </td>
                             <td style="vertical-align:top;">
                               ${renderSingleSelectWidget({
                                 id: `cfCtGender_${idx}`,
                                 value: ct.gender,
                                 options: [{ value: '男', label: '男' }, { value: '女', label: '女' }],
-                                onChange: (val) => { syncCustomerFormDOMToDraft(); f.contacts[idx].gender = val; renderApp(); }
+                                placeholder: '请选择',
+                                error: Boolean(errs[`ct_gender_${idx}`]),
+                                onChange: (val) => { syncCustomerFormDOMToDraft(); f.contacts[idx].gender = val; delete errs[`ct_gender_${idx}`]; renderApp(); }
                               })}
+                              ${errs[`ct_gender_${idx}`] ? `<div class="field-error-msg">${escapeHtml(errs[`ct_gender_${idx}`])}</div>` : ''}
                             </td>
                             <td style="vertical-align:top;">
                               <input class="ant-input ${errs[`ct_phone_${idx}`] ? 'input-error' : ''}" id="cf_ct_phone_${idx}" value="${escapeHtml(ct.phone)}" placeholder="手机号或区号-固话"
-                                     oninput="state.customerForm.contacts[${idx}].phone=this.value" onblur="syncCustomerFormDOMToDraft();renderApp();" />
-                              ${errs[`ct_phone_${idx}`] ? `<div class="field-error-msg">${errs[`ct_phone_${idx}`]}</div>` : (phDup ? `<div class="field-warn-msg">命中重复号码</div>` : '')}
+                                     oninput="onCustFieldInput('ct_phone', this.value, ${idx})" />
+                              <div class="field-error-msg" id="cf_err_ct_phone_${idx}" style="${errs[`ct_phone_${idx}`] ? '' : 'display:none;'}">${escapeHtml(errs[`ct_phone_${idx}`] || '')}</div>
+                              <div class="field-warn-msg" id="cf_warn_phone_${idx}" style="${!errs[`ct_phone_${idx}`] && phDup ? '' : 'display:none;'}">${!errs[`ct_phone_${idx}`] && phDup ? '已存在相同联系电话记录' : ''}</div>
                             </td>
                             <td style="vertical-align:top;">
                               <input class="ant-input ${errs[`ct_email_${idx}`] ? 'input-error' : ''}" id="cf_ct_email_${idx}" value="${escapeHtml(ct.email)}" placeholder="选填，如 name@corp.com"
-                                     oninput="state.customerForm.contacts[${idx}].email=this.value" />
-                              ${errs[`ct_email_${idx}`] ? `<div class="field-error-msg">${errs[`ct_email_${idx}`]}</div>` : ''}
+                                     oninput="onCustFieldInput('ct_email', this.value, ${idx})" />
+                              <div class="field-error-msg" id="cf_err_ct_email_${idx}" style="${errs[`ct_email_${idx}`] ? '' : 'display:none;'}">${escapeHtml(errs[`ct_email_${idx}`] || '')}</div>
                             </td>
                             <td style="vertical-align:top;">
                               <input class="ant-input ${errs[`ct_title_${idx}`] ? 'input-error' : ''}" id="cf_ct_title_${idx}" value="${escapeHtml(ct.title)}" placeholder="选填(≤20字)"
-                                     oninput="state.customerForm.contacts[${idx}].title=this.value" />
-                              ${errs[`ct_title_${idx}`] ? `<div class="field-error-msg">${errs[`ct_title_${idx}`]}</div>` : ''}
+                                     oninput="onCustFieldInput('ct_title', this.value, ${idx})" />
+                              <div class="field-error-msg" id="cf_err_ct_title_${idx}" style="${errs[`ct_title_${idx}`] ? '' : 'display:none;'}">${escapeHtml(errs[`ct_title_${idx}`] || '')}</div>
                             </td>
                             <td style="text-align:right;vertical-align:top;padding-top:17px;">
                               ${f.contacts.length > 1
@@ -4801,10 +5094,10 @@
               <label>需求描述</label>
               <div class="edit-form-control">
                 <textarea class="ant-textarea" id="cf_requirement" maxlength="520" placeholder="请输入客户采购场景、预算规模或合作需求描述（500字以内）"
-                          oninput="state.customerForm.requirement=this.value;document.getElementById('cfReqCount').textContent=this.value.length+'/500';">${escapeHtml(f.requirement)}</textarea>
+                          oninput="onCustFieldInput('requirement', this.value)">${escapeHtml(f.requirement)}</textarea>
                 <div style="display:flex;justify-content:space-between;margin-top:4px;">
-                  <span>${errs.requirement ? `<span class="field-error-msg">${escapeHtml(errs.requirement)}</span>` : ''}</span>
-                  <span id="cfReqCount" style="font-size:12px;color:var(--text-secondary);">${(f.requirement || '').length}/500</span>
+                  <span class="field-error-msg" id="cf_err_requirement" style="${errs.requirement ? '' : 'display:none;'}">${escapeHtml(errs.requirement || '')}</span>
+                  <span id="cfReqCount" style="font-size:12px;color:var(--text-secondary);margin-left:auto;">${(f.requirement || '').length}/500</span>
                 </div>
               </div>
             </div>
@@ -4818,12 +5111,10 @@
               <label>创建时间</label>
               <div class="edit-form-control"><input class="ant-input" value="${escapeHtml(f.createdAt)}" disabled /></div>
             </div>
-            ${isEdit ? `
-              <div class="edit-form-item">
-                <label>最近跟进时间</label>
-                <div class="edit-form-control"><input class="ant-input" value="${escapeHtml(f.lastFollowUpAt)}" disabled /></div>
-              </div>
-            ` : ''}
+            <div class="edit-form-item">
+              <label>最近跟进时间</label>
+              <div class="edit-form-control"><input class="ant-input" value="${escapeHtml(f.lastFollowUpAt)}" disabled /></div>
+            </div>
           </div>
 
           <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--border-light);display:flex;justify-content:flex-end;gap:12px;">
@@ -5037,8 +5328,9 @@
     let followModalState = { custId: '', content: '', stage: '', error: '' };
 
     function openFollowUpModal(custId) {
+      if (!hasPerm('cust.followup')) return;
       const cust = state.customers.find(c => c.id === custId && !c.deleted);
-      if (!cust) return;
+      if (!cust || !isCustomerInPrivateScope(cust)) return;
       followModalState = { custId: cust.id, content: '', stage: cust.stage, error: '' };
       renderFollowUpModalContent();
     }
@@ -5055,18 +5347,24 @@
               <div style="margin-bottom:6px;color:var(--text-main);"><span class="req-star">*</span>跟进内容</div>
               <textarea class="ant-textarea ${followModalState.error ? 'input-error' : ''}" id="fuContentInput" maxlength="1020"
                         placeholder="请输入本次客户沟通进展、关键决策人反馈或下一步计划（1~1000字）"
-                        oninput="followModalState.content=this.value;document.getElementById('fuCharCounter').textContent=this.value.length+'/1000';">${escapeHtml(followModalState.content)}</textarea>
+                        oninput="followModalState.content=this.value;followModalState.error='';this.classList.remove('input-error');const errEl=document.getElementById('fuErrMsg');if(errEl)errEl.textContent='';document.getElementById('fuCharCounter').textContent=this.value.length+'/1000';">${escapeHtml(followModalState.content)}</textarea>
               <div style="display:flex;justify-content:space-between;margin-top:4px;">
-                <span>${followModalState.error ? `<span class="field-error-msg">${escapeHtml(followModalState.error)}</span>` : ''}</span>
-                <span id="fuCharCounter" style="font-size:12px;color:var(--text-secondary);">${followModalState.content.length}/1000</span>
+                <span class="field-error-msg" id="fuErrMsg">${escapeHtml(followModalState.error || '')}</span>
+                <span id="fuCharCounter" style="font-size:12px;color:var(--text-secondary);margin-left:auto;">${followModalState.content.length}/1000</span>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
               <span style="color:var(--text-main);white-space:nowrap;">客户阶段：</span>
               <div style="width:220px;">
-                <select class="ant-input" id="fuStageSelect" onchange="followModalState.stage=this.value" style="cursor:pointer;">
-                  ${STAGES.map(s => `<option value="${s}" ${s === followModalState.stage ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
+                ${renderSingleSelectWidget({
+                  id: 'fuStageSelect',
+                  value: followModalState.stage,
+                  options: STAGES.map(s => ({ value: s, label: s })),
+                  onChange: (val) => {
+                    followModalState.stage = val;
+                    renderFollowUpModalContent();
+                  }
+                })}
               </div>
             </div>
           </div>
@@ -5085,8 +5383,9 @@
     }
 
     function submitFollowUpRecord() {
-      const cust = state.customers.find(c => c.id === followModalState.custId);
-      if (!cust) return;
+      if (!hasPerm('cust.followup')) return;
+      const cust = state.customers.find(c => c.id === followModalState.custId && !c.deleted);
+      if (!cust || !isCustomerInPrivateScope(cust)) { closeModal(); renderApp(); return; }
       const content = (followModalState.content || '').trim();
       if (!content) {
         followModalState.error = '跟进内容不能为空（1~1000字）';
@@ -5109,7 +5408,7 @@
         content,
         stage: nextStage
       });
-      // 普通跟进不重置 ownerAssignedAt N 天计时；仅阶段变更为「签约付款」时终止计时
+      // 普通跟进不重置 ownerAssignedAt N 天计时；阶段变更为「签约付款」终止计时，从「签约付款」回退则重新起算
       cust.lastFollowUpAt = nowStr;
 
       if (cust.stage !== nextStage) {
@@ -5117,8 +5416,9 @@
         cust.stage = nextStage;
         if (oldStage !== '签约付款' && nextStage === '签约付款') {
           cust.dealAt = nowStr;
-        } else if (nextStage !== '签约付款') {
+        } else if (oldStage === '签约付款' && nextStage !== '签约付款') {
           cust.dealAt = '';
+          cust.ownerAssignedAt = nowStr;
         }
         cust.logs.unshift({
           time: nowStr,
@@ -5219,7 +5519,17 @@
       showToast('释放成功');
     }
 
+    let transferModalState = { ownerId: '', error: false };
+
     function openTransferOwnerModal() {
+      if (!hasPerm('cust.transfer')) return;
+      const selected = state.customers.filter(c => state.custSelectedIds.has(c.id) && !c.deleted);
+      if (!selected.length) return;
+      transferModalState = { ownerId: '', error: false };
+      renderTransferOwnerModalContent();
+    }
+
+    function renderTransferOwnerModalContent() {
       const selected = state.customers.filter(c => state.custSelectedIds.has(c.id) && !c.deleted);
       if (!selected.length) return;
       const owners = getSelectablePrivateOwners();
@@ -5230,11 +5540,19 @@
           ${buildPreviewSelectedTableHtml(selected, true)}
           <div>
             <div style="margin-bottom:6px;color:var(--text-main);"><span class="req-star">*</span>新负责人</div>
-            <select class="ant-input" id="transferOwnerSelect" style="cursor:pointer;">
-              <option value="">请选择新负责人</option>
-              ${owners.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.dept)}）</option>`).join('')}
-            </select>
-            <div class="field-error-msg" id="transferOwnerErr" style="display:none;">请选择新负责人</div>
+            ${renderSingleSelectWidget({
+              id: 'transferOwnerSelect',
+              value: transferModalState.ownerId,
+              options: owners.map(e => ({ value: e.id, label: `${e.name}（${e.dept}）` })),
+              placeholder: '请选择新负责人',
+              error: transferModalState.error,
+              onChange: (val) => {
+                transferModalState.ownerId = val;
+                transferModalState.error = false;
+                renderTransferOwnerModalContent();
+              }
+            })}
+            ${transferModalState.error ? `<div class="field-error-msg">请选择新负责人</div>` : ''}
           </div>
         `,
         footerHtml: `
@@ -5245,12 +5563,12 @@
     }
 
     function confirmTransferOwner() {
-      const sel = document.getElementById('transferOwnerSelect');
-      const targetId = sel ? sel.value : '';
-      const targetEmp = state.employees.find(e => e.id === targetId);
+      if (!hasPerm('cust.transfer')) return;
+      const owners = getSelectablePrivateOwners();
+      const targetEmp = owners.find(e => e.id === transferModalState.ownerId);
       if (!targetEmp) {
-        sel.classList.add('input-error');
-        document.getElementById('transferOwnerErr').style.display = 'block';
+        transferModalState.error = true;
+        renderTransferOwnerModalContent();
         return;
       }
       const nowStr = nowDateTimeStr();
@@ -5334,7 +5652,8 @@
       const scope = getPrivateDataScope();
       const ownerSelectable = scope === 'ALL' || scope === 'TEAM';
       const owners = getSelectablePrivateOwners();
-      const curOwner = state.employees.find(e => e.id === st.ownerId) || getCurrentUser();
+      const curOwner = owners.find(e => e.id === st.ownerId) || owners[0] || getCurrentUser();
+      st.ownerId = curOwner.id;
 
       openModal({
         title: '批量添加客户',
@@ -5343,15 +5662,19 @@
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
             <label style="width:90px;text-align:right;color:var(--text-main);"><span class="req-star">*</span>选择负责人</label>
             <div style="flex:1;max-width:280px;">
-              ${ownerSelectable ? `
-                <select class="ant-input" onchange="state.importModalState.ownerId=this.value" style="cursor:pointer;">
-                  ${owners.map(e => `<option value="${e.id}" ${e.id === st.ownerId ? 'selected' : ''}>${escapeHtml(e.name)}（${escapeHtml(e.dept)}）</option>`).join('')}
-                </select>
-              ` : `<input class="ant-input" value="${escapeHtml(curOwner.name)}" disabled />`}
+              ${ownerSelectable ? renderSingleSelectWidget({
+                id: 'batchImportOwnerSel',
+                value: st.ownerId,
+                options: owners.map(e => ({ value: e.id, label: `${e.name}（${e.dept}）` })),
+                onChange: (val) => {
+                  state.importModalState.ownerId = val;
+                  renderBatchImportModalContent();
+                }
+              }) : `<input class="ant-input" value="${escapeHtml(curOwner.name)}" disabled />`}
             </div>
             <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
               <span class="op-link" style="display:inline-flex;align-items:center;gap:4px;" onclick="downloadOfficialXlsxTemplate()">${ICONS.download}<span>下载模板</span></span>
-              <span class="op-link" onclick="loadSampleImportBatch()">填入测试批次</span>
+              <span class="op-link" onclick="loadSampleImportBatch()">载入示例数据</span>
             </div>
           </div>
 
@@ -5360,7 +5683,7 @@
                ondragover="event.preventDefault();this.classList.add('dragover');"
                ondragleave="this.classList.remove('dragover');"
                ondrop="handleImportFileDrop(event)">
-            <input type="file" id="batchFileInput" accept=".xlsx,.csv" style="display:none;" onchange="handleImportFileSelect(this.files[0])" />
+            <input type="file" id="batchFileInput" accept=".xlsx,.csv" style="display:none;" onchange="const f=this.files[0];this.value='';handleImportFileSelect(f);" />
             <div style="margin-bottom:8px;">${ICONS.upload}</div>
             <div style="color:var(--text-main);font-size:14px;font-weight:500;">点击或将文件拖拽至此处上传</div>
             <div style="color:var(--text-secondary);font-size:12px;margin-top:4px;">支持 .xlsx、.csv 格式模板文件</div>
@@ -5433,7 +5756,7 @@
         ['广东省交通集团有限公司工会', '91440000723849105H', '广东省/广州市/越秀区', '白云路27号广东交通大厦', '自主拓展', '国企集团', '初步了解', '陈映雪', '女', '13922458801', 'chenyx@gdcd.gov.cn', '工会专员', '高速路网一线收费站员工夏送清凉物资集配'],
         ['杭州网易严选贸易有限公司礼业部', '91330108MA27X9912L', '浙江省/杭州市/滨江区', '网商路599号网易大厦二期', '行业峰会交流', '礼品商贸', '系统演示', '周子轩', '男', '13758219934', 'zhouzx@corp.netease.com', '渠道合作总监', '企业福利卡券双向供应链互采评估']
       ];
-      validateAndSetImportedMatrix('淘福客CRM-示例导入批次(3条).xlsx', rawMatrix);
+      validateAndSetImportedMatrix('淘福客CRM-客户批量导入数据(3条).xlsx', rawMatrix);
     }
 
     function handleImportFileDrop(e) {
@@ -5449,7 +5772,13 @@
       try {
         let matrix = [];
         if (file.name.toLowerCase().endsWith('.csv')) {
-          const text = await file.text();
+          const buf = await file.arrayBuffer();
+          let text = '';
+          try {
+            text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+          } catch (_) {
+            text = new TextDecoder('gb18030').decode(buf);
+          }
           matrix = parseCsvToMatrix(text);
         } else {
           const buf = await file.arrayBuffer();
@@ -5466,27 +5795,35 @@
 
     function parseCsvToMatrix(text) {
       const clean = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-      const lines = clean.split('\n').filter(l => l.trim().length > 0);
-      return lines.map(line => {
-        const out = [];
-        let cur = '', inQ = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') {
-            if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
-            else inQ = !inQ;
-          } else if (ch === ',' && !inQ) {
-            out.push(cur.trim()); cur = '';
-          } else {
-            cur += ch;
-          }
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQ = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (ch === '"') {
+          if (inQ && clean[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === ',' && !inQ) {
+          row.push(cur.trim());
+          cur = '';
+        } else if (ch === '\n' && !inQ) {
+          row.push(cur.trim());
+          cur = '';
+          if (row.some(cell => cell !== '')) rows.push(row);
+          row = [];
+        } else {
+          cur += ch;
         }
-        out.push(cur.trim());
-        return out;
-      });
+      }
+      if (cur !== '' || row.length > 0) {
+        row.push(cur.trim());
+        if (row.some(cell => cell !== '')) rows.push(row);
+      }
+      return rows;
     }
 
-    // 零外部依赖原生 .xlsx (ZIP + XML) 解析器
+    // 零外部依赖原生 .xlsx (ZIP + OOXML) 解析器（兼容命名空间前缀、动态工作表映射、Safari 流及科学计数法号码）
     async function parseXlsxToMatrix(arrayBuffer) {
       const view = new DataView(arrayBuffer);
       const bytes = new Uint8Array(arrayBuffer);
@@ -5510,59 +5847,99 @@
         const localOffset = view.getUint32(cdOffset + 42, true);
         const name = decoder.decode(bytes.subarray(cdOffset + 46, cdOffset + 46 + nameLen));
 
-        if (name === 'xl/sharedStrings.xml' || name === 'xl/worksheets/sheet1.xml') {
+        if (
+          name === 'xl/sharedStrings.xml' ||
+          name === 'xl/workbook.xml' ||
+          name === 'xl/_rels/workbook.xml.rels' ||
+          (name.startsWith('xl/worksheets/') && name.endsWith('.xml'))
+        ) {
           const lNameLen = view.getUint16(localOffset + 26, true);
           const lExtraLen = view.getUint16(localOffset + 28, true);
           const dataStart = localOffset + 30 + lNameLen + lExtraLen;
-          const raw = bytes.subarray(dataStart, dataStart + compSize);
+          const raw = bytes.slice(dataStart, dataStart + compSize);
           if (method === 0) {
             entries[name] = decoder.decode(raw);
           } else if (method === 8) {
             const ds = new DecompressionStream('deflate-raw');
+            const textPromise = new Response(ds.readable).text();
             const writer = ds.writable.getWriter();
             writer.write(raw);
             writer.close();
-            entries[name] = await new Response(ds.readable).text();
+            entries[name] = await textPromise;
           }
         }
         cdOffset += 46 + nameLen + extraLen + commentLen;
       }
 
       const parser = new DOMParser();
+      const byLocal = (parent, tagName) => [...parent.getElementsByTagName('*')].filter(el => el.localName === tagName);
+
       const sharedStrings = [];
       if (entries['xl/sharedStrings.xml']) {
         const ssDoc = parser.parseFromString(entries['xl/sharedStrings.xml'], 'application/xml');
-        ssDoc.querySelectorAll('si').forEach(si => {
-          const texts = [...si.querySelectorAll('t')].map(t => t.textContent || '');
+        byLocal(ssDoc, 'si').forEach(si => {
+          const texts = byLocal(si, 't').map(t => t.textContent || '');
           sharedStrings.push(texts.join(''));
         });
       }
 
-      if (!entries['xl/worksheets/sheet1.xml']) throw new Error('Missing sheet1');
-      const sheetDoc = parser.parseFromString(entries['xl/worksheets/sheet1.xml'], 'application/xml');
+      let targetSheetKey = 'xl/worksheets/sheet1.xml';
+      if (entries['xl/workbook.xml'] && entries['xl/_rels/workbook.xml.rels']) {
+        const wbDoc = parser.parseFromString(entries['xl/workbook.xml'], 'application/xml');
+        const relDoc = parser.parseFromString(entries['xl/_rels/workbook.xml.rels'], 'application/xml');
+        const firstSheet = byLocal(wbDoc, 'sheet').find(s => s.getAttribute('state') !== 'hidden') || byLocal(wbDoc, 'sheet')[0];
+        if (firstSheet) {
+          const rid = firstSheet.getAttribute('r:id') || [...firstSheet.attributes].find(a => a.localName === 'id' && a.name !== 'sheetId')?.value || '';
+          const relEl = byLocal(relDoc, 'Relationship').find(r => r.getAttribute('Id') === rid);
+          if (relEl && relEl.getAttribute('Target')) {
+            let tgt = relEl.getAttribute('Target').replace(/^\/+/, '');
+            if (!tgt.startsWith('xl/')) tgt = 'xl/' + tgt.replace(/^\.\//, '');
+            if (entries[tgt]) targetSheetKey = tgt;
+          }
+        }
+      }
+      if (!entries[targetSheetKey]) {
+        targetSheetKey = Object.keys(entries).filter(k => k.startsWith('xl/worksheets/')).sort()[0] || '';
+      }
+      if (!targetSheetKey || !entries[targetSheetKey]) throw new Error('Missing worksheet');
+
+      const sheetDoc = parser.parseFromString(entries[targetSheetKey], 'application/xml');
       const rows = [];
-      sheetDoc.querySelectorAll('sheetData > row').forEach(rowEl => {
+      byLocal(sheetDoc, 'row').forEach(rowEl => {
         const rNum = parseInt(rowEl.getAttribute('r') || String(rows.length + 1), 10);
         const rowArr = new Array(13).fill('');
-        rowEl.querySelectorAll('c').forEach(cEl => {
+        let nextColIdx = 0;
+        const cNodes = [...rowEl.children].filter(el => el.localName === 'c');
+        cNodes.forEach(cEl => {
           const ref = cEl.getAttribute('r') || '';
           const colLetters = ref.replace(/[0-9]/g, '');
-          let colIdx = 0;
-          for (let i = 0; i < colLetters.length; i++) {
-            colIdx = colIdx * 26 + (colLetters.charCodeAt(i) - 64);
+          let colIdx = nextColIdx;
+          if (colLetters.length > 0) {
+            colIdx = 0;
+            for (let i = 0; i < colLetters.length; i++) {
+              colIdx = colIdx * 26 + (colLetters.toUpperCase().charCodeAt(i) - 64);
+            }
+            colIdx -= 1;
           }
-          colIdx -= 1;
+          nextColIdx = colIdx + 1;
+
           const t = cEl.getAttribute('t');
           let val = '';
           if (t === 's') {
-            const vEl = cEl.querySelector('v');
+            const vEl = byLocal(cEl, 'v')[0];
             if (vEl) val = sharedStrings[parseInt(vEl.textContent, 10)] || '';
           } else if (t === 'inlineStr') {
-            val = [...cEl.querySelectorAll('is t')].map(x => x.textContent || '').join('');
+            val = byLocal(cEl, 't').map(x => x.textContent || '').join('');
           } else {
-            const vEl = cEl.querySelector('v');
-            const tEl = cEl.querySelector('t');
+            const vEl = byLocal(cEl, 'v')[0];
+            const tEl = byLocal(cEl, 't')[0];
             val = vEl ? vEl.textContent : (tEl ? tEl.textContent : '');
+            if (val && t !== 'str' && /^[+-]?\d+(?:\.\d+)?[eE][+-]?\d+$/.test(val.trim())) {
+              const num = Number(val.trim());
+              if (Number.isFinite(num) && Number.isSafeInteger(Math.round(num))) {
+                val = String(Math.round(num));
+              }
+            }
           }
           if (colIdx >= 0 && colIdx < 20) rowArr[colIdx] = (val || '').trim();
         });
@@ -5572,94 +5949,109 @@
       return rows;
     }
 
+    function normalizeOtherEnumField(rawVal, stdOptions) {
+      if (!rawVal) return { valid: false };
+      const nonOtherOpts = stdOptions.filter(o => o !== '其他');
+      if (nonOtherOpts.includes(rawVal)) {
+        return { valid: true, value: rawVal, otherText: '' };
+      }
+      if (rawVal === '其他') {
+        return { valid: false, reason: 'other_empty' };
+      }
+      let custom = rawVal;
+      if (/^其他[：:\-\s(（]/.test(custom)) {
+        custom = custom.replace(/^其他[：:\-\s(（]+/, '').replace(/[)）]$/, '').trim();
+      }
+      if (!custom || custom.length > 20) {
+        return { valid: false };
+      }
+      return { valid: true, value: '其他', otherText: custom };
+    }
+
     function validateAndSetImportedMatrix(fileName, rawRows) {
       const normalized = rawRows.map((item, idx) => {
         if (Array.isArray(item)) return { rNum: idx + 1, cells: item };
         return item;
       });
 
-      const dataRows = normalized.filter((r, i) => i > 0 && r.cells.some(cell => (cell || '').trim() !== ''));
+      const nonEmptyRows = normalized.filter(r => r.cells.some(cell => (cell || '').trim() !== ''));
       const errors = [];
       const parsed = [];
 
-      if (dataRows.length === 0) {
+      if (nonEmptyRows.length === 0) {
         errors.push('上传文件中未检测到有效客户数据行');
+      } else {
+        const headerRow = nonEmptyRows[0].cells.map(x => (x || '').trim());
+        const looksLikeHeader = headerRow[0].includes('公司名称') || headerRow[2]?.includes('公司地址') || headerRow[7]?.includes('联系人');
+        if (!looksLikeHeader) {
+          errors.push('模板表头格式不匹配，请下载标准《淘福客CRM-客户批量导入模板》后填写上传');
+        } else {
+          const dataRows = nonEmptyRows.slice(1);
+          if (dataRows.length === 0) {
+            errors.push('上传文件中未检测到有效客户数据行');
+          }
+          dataRows.forEach(rowObj => {
+            const r = rowObj.rNum;
+            const c = rowObj.cells;
+            const companyName = (c[0] || '').trim();
+            const creditCode = (c[1] || '').trim().toUpperCase();
+            const addrRaw = (c[2] || '').trim();
+            const detailAddress = (c[3] || '').trim();
+            const sourceRaw = (c[4] || '').trim();
+            const natureRaw = (c[5] || '').trim();
+            const stageRaw = (c[6] || '').trim();
+            const contactName = (c[7] || '').trim();
+            const contactGender = (c[8] || '').trim();
+            const contactPhone = (c[9] || '').trim();
+            const contactEmail = (c[10] || '').trim();
+            const contactTitle = (c[11] || '').trim();
+            const requirement = (c[12] || '').trim();
+
+            if (!companyName || companyName.length > 50) errors.push(`第${r}行公司名称字段填写有误`);
+            if (creditCode && !/^[0-9A-Za-z]{18}$/.test(creditCode)) errors.push(`第${r}行统一信用代码字段填写有误`);
+
+            const addrParts = addrRaw.split(/[\/\s-]+/).filter(Boolean);
+            if (addrParts.length < 3) errors.push(`第${r}行公司地址（省市区）字段填写有误`);
+
+            if (detailAddress.length > 100) errors.push(`第${r}行详细地址字段填写有误`);
+
+            const srcRes = normalizeOtherEnumField(sourceRaw, SOURCES);
+            if (!srcRes.valid) errors.push(`第${r}行客户来源字段填写有误`);
+
+            const natRes = normalizeOtherEnumField(natureRaw, NATURES);
+            if (!natRes.valid) errors.push(`第${r}行企业性质字段填写有误`);
+
+            if (!STAGES.includes(stageRaw)) errors.push(`第${r}行客户阶段字段填写有误`);
+            if (!contactName || contactName.length > 20) errors.push(`第${r}行联系人姓名字段填写有误`);
+            if (contactGender !== '男' && contactGender !== '女') errors.push(`第${r}行联系人性别字段填写有误`);
+            if (!isValidPhone(contactPhone)) errors.push(`第${r}行联系电话字段填写有误`);
+            if (!isValidEmail(contactEmail)) errors.push(`第${r}行联系邮箱字段填写有误`);
+            if (contactTitle.length > 20) errors.push(`第${r}行职位字段填写有误`);
+            if (requirement.length > 500) errors.push(`第${r}行需求描述字段填写有误`);
+
+            parsed.push({
+              excelRow: r,
+              companyName,
+              creditCode,
+              province: addrParts[0] || '',
+              city: addrParts[1] || '',
+              district: addrParts[2] || '',
+              detailAddress,
+              source: srcRes.valid ? srcRes.value : sourceRaw,
+              sourceOther: srcRes.valid ? srcRes.otherText : '',
+              nature: natRes.valid ? natRes.value : natureRaw,
+              natureOther: natRes.valid ? natRes.otherText : '',
+              stage: stageRaw,
+              contactName,
+              contactGender,
+              contactPhone,
+              contactEmail,
+              contactTitle,
+              requirement
+            });
+          });
+        }
       }
-
-      dataRows.forEach(rowObj => {
-        const r = rowObj.rNum;
-        const c = rowObj.cells;
-        const companyName = (c[0] || '').trim();
-        const creditCode = (c[1] || '').trim().toUpperCase();
-        const addrRaw = (c[2] || '').trim();
-        const detailAddress = (c[3] || '').trim();
-        const sourceRaw = (c[4] || '').trim();
-        const natureRaw = (c[5] || '').trim();
-        const stageRaw = (c[6] || '').trim();
-        const contactName = (c[7] || '').trim();
-        const contactGender = (c[8] || '').trim();
-        const contactPhone = (c[9] || '').trim();
-        const contactEmail = (c[10] || '').trim();
-        const contactTitle = (c[11] || '').trim();
-        const requirement = (c[12] || '').trim();
-
-        if (!companyName || companyName.length > 50) errors.push(`第${r}行公司名称字段填写有误`);
-        if (creditCode && !/^[0-9A-Za-z]{18}$/.test(creditCode)) errors.push(`第${r}行统一信用代码字段填写有误`);
-
-        const addrParts = addrRaw.split(/[\/\s-]+/).filter(Boolean);
-        if (addrParts.length < 3) errors.push(`第${r}行公司地址（省市区）字段填写有误`);
-
-        if (detailAddress.length > 100) errors.push(`第${r}行详细地址字段填写有误`);
-
-        let source = sourceRaw, sourceOther = '';
-        if (!sourceRaw || sourceRaw.length > 20) {
-          errors.push(`第${r}行客户来源字段填写有误`);
-        } else if (!SOURCES.includes(sourceRaw)) {
-          source = '其他';
-          sourceOther = sourceRaw;
-        } else if (sourceRaw === '其他') {
-          sourceOther = '其他来源';
-        }
-
-        let nature = natureRaw, natureOther = '';
-        if (!natureRaw || natureRaw.length > 20) {
-          errors.push(`第${r}行企业性质字段填写有误`);
-        } else if (!NATURES.includes(natureRaw)) {
-          nature = '其他';
-          natureOther = natureRaw;
-        } else if (natureRaw === '其他') {
-          natureOther = '其他性质';
-        }
-
-        if (!STAGES.includes(stageRaw)) errors.push(`第${r}行客户阶段字段填写有误`);
-        if (!contactName || contactName.length > 20) errors.push(`第${r}行联系人姓名字段填写有误`);
-        if (contactGender !== '男' && contactGender !== '女') errors.push(`第${r}行联系人性别字段填写有误`);
-        if (!isValidPhone(contactPhone)) errors.push(`第${r}行联系电话字段填写有误`);
-        if (!isValidEmail(contactEmail)) errors.push(`第${r}行联系邮箱字段填写有误`);
-        if (contactTitle.length > 20) errors.push(`第${r}行职位字段填写有误`);
-        if (requirement.length > 500) errors.push(`第${r}行需求描述字段填写有误`);
-
-        parsed.push({
-          excelRow: r,
-          companyName,
-          creditCode,
-          province: addrParts[0] || '',
-          city: addrParts[1] || '',
-          district: addrParts[2] || '',
-          detailAddress,
-          source,
-          sourceOther,
-          nature,
-          natureOther,
-          stage: stageRaw,
-          contactName,
-          contactGender,
-          contactPhone,
-          contactEmail,
-          contactTitle,
-          requirement
-        });
-      });
 
       state.importModalState.fileName = fileName;
       state.importModalState.parsedRows = parsed;
@@ -6014,7 +6406,17 @@
       showToast('认领成功');
     }
 
+    let poolAssignModalState = { ownerId: '', error: false };
+
     function openPoolAssignModal() {
+      if (!hasPerm('pool.assign')) return;
+      const selected = state.customers.filter(c => state.poolSelectedIds.has(c.id) && !c.deleted && c.pool === 'public');
+      if (!selected.length) return;
+      poolAssignModalState = { ownerId: '', error: false };
+      renderPoolAssignModalContent();
+    }
+
+    function renderPoolAssignModalContent() {
       const selected = state.customers.filter(c => state.poolSelectedIds.has(c.id) && !c.deleted && c.pool === 'public');
       if (!selected.length) return;
       const assignees = getSelectablePoolAssignees();
@@ -6025,11 +6427,19 @@
           ${buildPreviewSelectedTableHtml(selected, false)}
           <div>
             <div style="margin-bottom:6px;color:var(--text-main);"><span class="req-star">*</span>选择负责人</div>
-            <select class="ant-input" id="poolAssignSelect" style="cursor:pointer;">
-              <option value="">请选择在职且已分配角色的成员</option>
-              ${assignees.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.dept)} · ${escapeHtml(e.roles.join('、'))}）</option>`).join('')}
-            </select>
-            <div class="field-error-msg" id="poolAssignErr" style="display:none;">请选择接收客户的负责人</div>
+            ${renderSingleSelectWidget({
+              id: 'poolAssignSelect',
+              value: poolAssignModalState.ownerId,
+              options: assignees.map(e => ({ value: e.id, label: `${e.name}（${e.dept} · ${e.roles.join('、')}）` })),
+              placeholder: '请选择在职且已分配角色的成员',
+              error: poolAssignModalState.error,
+              onChange: (val) => {
+                poolAssignModalState.ownerId = val;
+                poolAssignModalState.error = false;
+                renderPoolAssignModalContent();
+              }
+            })}
+            ${poolAssignModalState.error ? `<div class="field-error-msg">请选择接收客户的负责人</div>` : ''}
           </div>
         `,
         footerHtml: `
@@ -6040,11 +6450,12 @@
     }
 
     function confirmPoolAssign() {
-      const sel = document.getElementById('poolAssignSelect');
-      const emp = state.employees.find(e => e.id === (sel ? sel.value : ''));
+      if (!hasPerm('pool.assign')) return;
+      const assignees = getSelectablePoolAssignees();
+      const emp = assignees.find(e => e.id === poolAssignModalState.ownerId);
       if (!emp) {
-        sel.classList.add('input-error');
-        document.getElementById('poolAssignErr').style.display = 'block';
+        poolAssignModalState.error = true;
+        renderPoolAssignModalContent();
         return;
       }
       const curUser = getCurrentUser();
@@ -6470,23 +6881,26 @@
     }
 
     function saveBusinessRules() {
+      if (!hasPerm('menu.sys.rules')) return;
       const rawN = (ruleDraft ? ruleDraft.reclaimDays : '').trim();
       const rawM = (ruleDraft ? ruleDraft.remindDays : '').trim();
       ruleFormErrors = { reclaim: '', remind: '' };
 
-      const nVal = Number(rawN);
-      const mVal = Number(rawM);
+      const isNInt = /^\d+$/.test(rawN);
+      const isMInt = /^\d+$/.test(rawM);
+      const nVal = isNInt ? parseInt(rawN, 10) : NaN;
+      const mVal = isMInt ? parseInt(rawM, 10) : NaN;
       let valid = true;
 
-      if (rawN === '' || !Number.isInteger(nVal) || nVal < 1) {
+      if (!isNInt || !Number.isSafeInteger(nVal) || nVal < 1) {
         ruleFormErrors.reclaim = '请输入大于等于 1 的正整数（N ≥ 1）';
         valid = false;
       }
 
-      if (rawM === '' || !Number.isInteger(mVal) || mVal < 0) {
+      if (!isMInt || !Number.isSafeInteger(mVal) || mVal < 0) {
         ruleFormErrors.remind = '请输入大于等于 0 的整数（0 ≤ M < N）';
         valid = false;
-      } else if (Number.isInteger(nVal) && nVal >= 1 && mVal >= nVal) {
+      } else if (isNInt && nVal >= 1 && mVal >= nVal) {
         ruleFormErrors.remind = `到期前提醒天数（M）须小于未成交自动回收天数（N = ${nVal}）`;
         valid = false;
       }
