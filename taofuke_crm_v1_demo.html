@@ -3708,48 +3708,47 @@
     // 图表1：客户阶段分布（横向条形图，点击柱条跳转对应阶段）
     function buildStageBarChartSvg(list) {
       const counts = STAGES.map(st => list.filter(c => c.stage === st).length);
-      // 漏斗宽度按“到达该阶段及之后”的累计客户数，逐级收窄
-      const reach = counts.map((_, idx) => counts.slice(idx).reduce((a, b) => a + b, 0));
-      const reachMax = Math.max(1, reach[0]);
+      const rawMax = Math.max(0, ...counts);
+      const axisMax = Math.max(4, Math.ceil(rawMax / 4) * 4);
       const total = list.length;
-      const colors = ['#1B9AEE', '#36CFC9', '#597EF7', '#9254DE', '#FA8C16', '#52C41A'];
+      const barColors = ['#1B9AEE', '#36CFC9', '#597EF7', '#9254DE', '#FA8C16', '#52C41A'];
 
       const svgW = 480, svgH = 232;
-      const leftPad = 76, rightPad = 66, topPad = 2, rowH = 38, segH = 38;
+      const leftPad = 76, rightPad = 86, topPad = 10, rowH = 34;
       const plotW = svgW - leftPad - rightPad;
-      const cx = leftPad + plotW / 2;
-      const minW = 56;
-      const widthOf = (v) => Math.max(minW, (v / reachMax) * plotW);
 
-      let shapes = '';
+      let bars = '';
+      // 刻度参考线（axisMax 恒为 4 的整数倍，确保刻度与柱长 100% 线性对齐）
+      for (let i = 0; i <= 4; i++) {
+        const x = leftPad + (plotW * i) / 4;
+        const tickVal = (axisMax * i) / 4;
+        bars += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + rowH * 6 - 8}" stroke="#F0F0F0" stroke-dasharray="3,3" />`;
+        bars += `<text x="${x}" y="${svgH - 4}" text-anchor="middle" fill="rgba(0,0,0,0.45)" font-size="11">${tickVal}</text>`;
+      }
+
       STAGES.forEach((st, idx) => {
         const cnt = counts[idx];
         const y = topPad + idx * rowH;
-        const wTop = widthOf(reach[idx]);
-        const wBot = idx < STAGES.length - 1 ? widthOf(reach[idx + 1]) : Math.max(minW - 10, wTop * 0.85);
+        const barW = cnt === 0 ? 3 : Math.max(6, (cnt / axisMax) * plotW);
         const pct = total > 0 ? ((cnt / total) * 100).toFixed(1) : '0.0';
-        const tipHtml = `${st}：<strong>${cnt}</strong> 家（占比 ${pct}%）<br>到达该阶段及之后：<strong>${reach[idx]}</strong> 家`;
-        const pts = [
-          [cx - wTop / 2, y], [cx + wTop / 2, y],
-          [cx + wBot / 2, y + segH], [cx - wBot / 2, y + segH]
-        ].map(pt => pt.map(n => n.toFixed(1)).join(',')).join(' ');
+        const tipHtml = `${st}：<strong>${cnt}</strong> 家（占比 ${pct}%）`;
 
-        shapes += `
+        bars += `
           <g style="cursor:pointer;"
              onclick="drillFromWorkbench('stage', { stage: '${st}' })"
              onmouseenter="showChartTooltip(event, '${tipHtml.replace(/'/g, "\\'")}')"
              onmousemove="moveChartTooltip(event)"
              onmouseleave="hideChartTooltip()">
-            <rect x="0" y="${y}" width="${svgW}" height="${segH}" fill="transparent"></rect>
-            <text x="${leftPad - 10}" y="${y + segH / 2 + 4}" text-anchor="end" fill="rgba(0,0,0,0.75)" font-size="12.5">${st}</text>
-            <polygon points="${pts}" fill="${colors[idx]}" stroke="#fff" stroke-width="2"></polygon>
-            <text x="${cx}" y="${y + segH / 2 + 4.5}" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">${cnt}</text>
-            <text x="${svgW - 4}" y="${y + segH / 2 + 4}" text-anchor="end" fill="rgba(0,0,0,0.45)" font-size="12">${pct}%</text>
+            <rect x="0" y="${y}" width="${svgW}" height="${rowH - 6}" fill="transparent"></rect>
+            <text x="${leftPad - 10}" y="${y + 18}" text-anchor="end" fill="rgba(0,0,0,0.75)" font-size="12.5">${st}</text>
+            <rect x="${leftPad}" y="${y + 5}" width="${plotW}" height="16" rx="2" fill="#F5F7FA"></rect>
+            <rect x="${leftPad}" y="${y + 5}" width="${barW}" height="16" rx="2" fill="${barColors[idx]}"></rect>
+            <text x="${svgW - 4}" y="${y + 17.5}" text-anchor="end" fill="rgba(0,0,0,0.75)" font-size="12" font-weight="500">${cnt}家 <tspan fill="rgba(0,0,0,0.45)" font-weight="400">(${pct}%)</tspan></text>
           </g>
         `;
       });
 
-      return `<svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;max-width:520px;height:232px;overflow:visible;">${shapes}</svg>`;
+      return `<svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;max-width:520px;height:232px;overflow:visible;">${bars}</svg>`;
     }
 
     // 图表2：近 6 个月新增与成交趋势（双折线图）
