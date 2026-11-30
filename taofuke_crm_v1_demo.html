@@ -4398,7 +4398,7 @@
               ${hasPerm('cust.release') ? `<button class="ant-btn ant-btn-default" ${selCount === 0 ? 'disabled' : ''} onclick="openReleasePoolModal()">释放公海</button>` : ''}
               ${hasPerm('cust.transfer') ? `<button class="ant-btn ant-btn-default" ${selCount === 0 ? 'disabled' : ''} onclick="openTransferOwnerModal()">变更负责人</button>` : ''}
               ${hasPerm('cust.delete') ? `<button class="ant-btn ant-btn-danger" ${selCount === 0 ? 'disabled' : ''} onclick="openDeleteCustomerModal()">删除</button>` : ''}
-              <button class="ant-btn ant-btn-default" ${selCount === 0 ? 'disabled' : ''} onclick="clearCustSelection()">取消选择</button>
+              ${selCount > 0 ? `<button class="ant-btn ant-btn-default" onclick="clearCustSelection()">取消选择</button>` : ''}
               ${selCount > 0 ? `<span class="selected-count-hint">已选择 <strong>${selCount}</strong> 项</span>` : ''}
             </div>
           </div>
@@ -6353,7 +6353,7 @@
               ${hasPerm('pool.claim') ? `<button class="ant-btn ant-btn-primary" ${selCount === 0 ? 'disabled' : ''} onclick="openPoolClaimModal()">认领</button>` : ''}
               ${hasPerm('pool.assign') ? `<button class="ant-btn ant-btn-default" ${selCount === 0 ? 'disabled' : ''} onclick="openPoolAssignModal()">分配</button>` : ''}
               ${hasPerm('pool.remove') ? `<button class="ant-btn ant-btn-danger" ${selCount === 0 ? 'disabled' : ''} onclick="openPoolRemoveModal()">移除</button>` : ''}
-              <button class="ant-btn ant-btn-default" ${selCount === 0 ? 'disabled' : ''} onclick="clearPoolSelection()">取消选择</button>
+              ${selCount > 0 ? `<button class="ant-btn ant-btn-default" onclick="clearPoolSelection()">取消选择</button>` : ''}
               ${selCount > 0 ? `<span class="selected-count-hint">已选择 <strong>${selCount}</strong> 项</span>` : ''}
             </div>
           </div>
@@ -6729,7 +6729,7 @@
           <div class="batch-toolbar">
             <div class="batch-btn-group">
               <button class="ant-btn ant-btn-primary" ${selCount === 0 ? 'disabled' : ''} onclick="openBatchRoleConfigModal()">批量配置角色</button>
-              <button class="ant-btn ant-btn-default" ${selCount === 0 ? 'disabled' : ''} onclick="clearStaffSelection()">取消选择</button>
+              ${selCount > 0 ? `<button class="ant-btn ant-btn-default" onclick="clearStaffSelection()">取消选择</button>` : ''}
               ${selCount > 0 ? `<span class="selected-count-hint">已选择 <strong>${selCount}</strong> 人</span>` : ''}
             </div>
           </div>
