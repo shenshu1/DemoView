@@ -1432,6 +1432,11 @@
     }
     .role-opt:hover { border-color: var(--primary-color); }
     .role-opt.checked { border-color: #91D5FF; background: #F8FDFF; }
+    .role-row { display: flex; align-items: flex-start; margin-bottom: 16px; }
+    .role-row-label { position: relative; width: 110px; min-width: 110px; padding-left: 10px; line-height: 32px; color: var(--text-main); white-space: nowrap; }
+    .role-row-label .req-star { position: absolute; left: 0; }
+    .role-row-ctl { flex: 1; min-width: 0; }
+    .perm-tree-box { overflow-x: hidden; }
     .perm-search { display: flex; }
     .perm-search .ant-input { border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1; }
     .perm-search-btn {
@@ -6814,11 +6819,44 @@
       renderRoleConfigModal();
     }
 
-    function toggleModalRoleItem(roleName) {
+    function toggleModalRoleItem(roleName, ev) {
+      if (ev) ev.stopPropagation();
       const idx = roleModalState.checkedRoles.indexOf(roleName);
       if (idx >= 0) roleModalState.checkedRoles.splice(idx, 1);
       else roleModalState.checkedRoles.push(roleName);
-      renderRoleConfigModal();
+      refreshRoleSelect();
+      refreshPermTree();
+    }
+
+    function buildRoleTagsHtml() {
+      const tags = PRESET_ROLES.filter(r => roleModalState.checkedRoles.includes(r.name));
+      return tags.length
+        ? tags.map(r => `<span class="ant-tag">${escapeHtml(r.name)}<span class="ant-tag-close" onclick="toggleModalRoleItem('${r.name}', event)">×</span></span>`).join('')
+        : '<span class="select-placeholder" style="padding-left:2px;">请选择角色</span>';
+    }
+
+    function buildRoleOptionsHtml() {
+      return PRESET_ROLES.map(r => {
+        const on = roleModalState.checkedRoles.includes(r.name);
+        return `<div class="tree-node-item" onclick="toggleModalRoleItem('${r.name}', event)"><span class="ant-checkbox ${on ? 'checked' : ''}" style="margin-right:8px;">${on ? ICONS.check : ''}</span><span>${escapeHtml(r.name)}</span></div>`;
+      }).join('');
+    }
+
+    function buildRoleSelectHtml() {
+      return `
+        <div class="ant-select-trigger" id="roleSelTrig" onclick="togglePopup(event, 'roleSelPop', 'roleSelTrig')" style="padding:2px 8px;">
+          <div class="tags-wrap" id="roleSelTags">${buildRoleTagsHtml()}</div>
+          <span class="ant-select-suffix">${ICONS.chevronDown}</span>
+        </div>
+        <div class="ant-dropdown-popup" id="roleSelPop" onclick="event.stopPropagation()">${buildRoleOptionsHtml()}</div>`;
+    }
+
+    function refreshRoleSelect() {
+      const tags = document.getElementById('roleSelTags');
+      const pop = document.getElementById('roleSelPop');
+      if (!tags || !pop) return;
+      tags.innerHTML = buildRoleTagsHtml();
+      pop.innerHTML = buildRoleOptionsHtml();
     }
 
     const PERM_TREE = [
@@ -6861,9 +6899,13 @@
       checked.forEach(r => r.perms.forEach(pm => granted.add(pm)));
 
       const groups = [];
-      if (checked.length) {
-        groups.push({ label: '数据范围', children: checked.map(r => ({ label: `${r.name}：${r.dataScopeDesc.replace(/^(私海|公海)?数据范围：/, (m, t) => t ? t + '·' : '')}` })) });
-      }
+      const scopeRank = { '商务': 1, '商务主管': 2, '业务线主管': 3, '系统管理员': 3 };
+      const scopeLabel = { 1: '仅本人', 2: '本人及下属', 3: '淘福客业务线全量' };
+      const scopeLeaves = [];
+      const maxRank = Math.max(0, ...checked.map(r => scopeRank[r.name] || 0));
+      if (maxRank) scopeLeaves.push({ label: scopeLabel[maxRank] });
+      if (checked.some(r => r.perms.includes('menu.pool'))) scopeLeaves.push({ label: '公海全量' });
+      if (scopeLeaves.length) groups.push({ label: '数据范围', children: scopeLeaves });
       PERM_TREE.forEach(g => {
         const leaves = g.children.filter(c => granted.has(c.perm));
         if (leaves.length) groups.push({ label: g.label, children: leaves });
@@ -6899,35 +6941,22 @@
       roleModalState.collapsed = roleModalState.collapsed || {};
       const targets = state.employees.filter(e => roleModalState.targetIds.includes(e.id));
       const isBatch = targets.length > 1;
-      const headerInfo = isBatch
-        ? `已选择 <strong>${targets.length}</strong> 名员工：${targets.map(t => escapeHtml(t.name)).join('、')}`
-        : `员工姓名：<strong>${escapeHtml(targets[0].name)}</strong>（${escapeHtml(targets[0].dept)} · ${escapeHtml(targets[0].title)}）`;
-      const selectedRoles = PRESET_ROLES.filter(r => roleModalState.checkedRoles.includes(r.name));
 
       openModal({
         title: isBatch ? '批量配置角色' : '配置角色',
-        width: 680,
+        width: 640,
         bodyHtml: `
-          <div style="margin-bottom:14px;padding:10px 14px;background:#FAFAFA;border:1px solid var(--border-light);border-radius:4px;color:var(--text-main);">
-            ${headerInfo}
+          <div class="role-row">
+            <label class="role-row-label">姓名</label>
+            <div class="role-row-ctl" style="line-height:32px;color:var(--text-main);">${targets.map(t => escapeHtml(t.name)).join('、')}</div>
           </div>
-          <div class="edit-form-item" style="margin-bottom:14px;">
-            <label style="width:116px;min-width:116px;text-align:right;white-space:nowrap;color:var(--text-main);"><span class="req-star">*</span>角色：</label>
-            <div class="edit-form-control" style="flex:1;">
-              <div class="role-tag-box">
-                ${selectedRoles.length ? selectedRoles.map(r => `<span class="role-tag">${escapeHtml(r.name)}<span class="role-tag-x" onclick="toggleModalRoleItem('${r.name}')">×</span></span>`).join('') : '<span style="color:var(--text-disabled);padding-left:4px;">请选择角色</span>'}
-              </div>
-              <div class="role-opt-grid">
-                ${PRESET_ROLES.map(r => {
-                  const checked = roleModalState.checkedRoles.includes(r.name);
-                  return `<div class="role-opt ${checked ? 'checked' : ''}" onclick="toggleModalRoleItem('${r.name}')"><span class="ant-checkbox ${checked ? 'checked' : ''}">${checked ? ICONS.check : ''}</span><span>${escapeHtml(r.name)}</span></div>`;
-                }).join('')}
-              </div>
-            </div>
+          <div class="role-row">
+            <label class="role-row-label"><span class="req-star">*</span>角色</label>
+            <div class="role-row-ctl"><div style="position:relative;" id="roleSelWrap">${buildRoleSelectHtml()}</div></div>
           </div>
-          <div class="edit-form-item">
-            <label style="width:116px;min-width:116px;text-align:right;white-space:nowrap;color:var(--text-main);">用户权限明细：</label>
-            <div class="edit-form-control" style="flex:1;">
+          <div class="role-row">
+            <label class="role-row-label">用户权限明细</label>
+            <div class="role-row-ctl">
               <div class="perm-search">
                 <input class="ant-input" id="permSearchInput" value="${escapeHtml(roleModalState.kw)}" placeholder="请输入内容"
                        oninput="roleModalState.kw=this.value;refreshPermTree();" />
