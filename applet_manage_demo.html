@@ -1236,10 +1236,10 @@
             </span>
             <div class="vis-card-main">
               <div class="vis-card-head">
-                <span class="vis-card-title">有资产可见</span>
+                <span class="vis-card-title">有卡券/积分可见</span>
                 <span class="ant-radio-circle"></span>
               </div>
-              <div class="vis-card-desc">对于小程序绑定的开放商城，用户访问小程序时仅可见自己有资产的商城</div>
+              <div class="vis-card-desc">对于小程序绑定的开放商城，用户访问小程序时仅可见自己有卡券/积分的商城</div>
             </div>
           </div>
         </div>
@@ -1247,7 +1247,7 @@
         <!-- 勾选「有资产可见」后展开区域 -->
         <div id="expiryConfigRow" style="display: none; flex-direction: column;">
           <div class="vis-section-divider"></div>
-          <div class="vis-section-title" style="margin-bottom: 14px;">资产失效用户访问有效期<span class="required-star-after">*</span></div>
+          <div class="vis-section-title" style="margin-bottom: 14px;">卡券/积分失效用户访问有效期<span class="required-star-after">*</span></div>
           <div class="expiry-options-row">
             <!-- 选项1：一直允许（默认选中） -->
             <div class="ant-radio-wrapper checked" id="radioExpiryAlways" onclick="selectExpiryType('ALWAYS')">
@@ -1276,7 +1276,6 @@
             </div>
           </div>
           <div class="field-error-msg" id="customDaysError">请输入 1~999 之间的正整数有效天数</div>
-          <div class="vis-expiry-desc">资产指已绑定的卡券或积分，对于资产失效用户可配置访问商城有效期</div>
         </div>
       </div>
       <div class="ant-modal-footer">
@@ -1462,7 +1461,7 @@
         const authText = item.authorized ? '已授权' : '未授权';
         const statusText = item.active ? '使用中' : '关闭';
         const boundText = item.boundMalls.length > 0 ? '已绑定' : '未绑定';
-        const visText = item.openMallVisibility === 'ALL' ? '全部可见' : '有资产可见';
+        const visText = item.openMallVisibility === 'ALL' ? '全部可见' : '有卡券/积分可见';
 
         const toggleActionHtml = item.active
           ? '<a class="op-link danger" onclick="handleToggleApplet(\'' + item.id + '\')">关闭</a>'
@@ -1583,7 +1582,7 @@
       renderAppletTable();
       closeVisibilityModal();
 
-      const summary = item.openMallVisibility === 'ALL' ? '全部可见' : '有资产可见';
+      const summary = item.openMallVisibility === 'ALL' ? '全部可见' : '有卡券/积分可见';
       showToast('已更新「' + item.name + '」开放商城展示为：' + summary);
     }
 
