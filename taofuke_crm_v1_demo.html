@@ -1590,7 +1590,8 @@
     const STAGES = ['初步了解', '需求沟通', '系统演示', '客户决策', '合作谈判', '签约付款'];
     const FOLLOW_UP_STAGES = ['初步了解', '需求沟通', '系统演示', '客户决策', '合作谈判'];
     const SOURCES = ['网络推广', '展会活动', '自主拓展', '其他'];
-    const NATURES = ['国企集团', '礼品商贸', '大型集团', '其他'];
+    const NATURE_OTHER = '其他经营方';
+    const NATURES = ['国央企', '大型民营集团', '三产公司', '礼品商贸', NATURE_OTHER];
     const STAGE_TAG_CLASS = {
       '初步了解': 'tag-blue',
       '需求沟通': 'tag-cyan',
@@ -1978,7 +1979,7 @@
           province: '广东省', city: '深圳市', district: '南山区',
           detailAddress: '科苑南路2666号中国华润大厦19层',
           source: '展会活动', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '合作谈判',
           requirement: '集团华南区约 4,200 名员工春节年货卡券与弹性积分商城项目，要求支持企微/钉钉免登兑换及多地址集配。',
           contacts: [
@@ -2009,7 +2010,7 @@
           province: '广东省', city: '深圳市', district: '南山区',
           detailAddress: '蛇口望海路1166号招商局广场28层',
           source: '自主拓展', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '签约付款',
           requirement: '年度生日关怀电子卡券及季度劳保福利积分发放，首期预算180万元。',
           contacts: [
@@ -2040,7 +2041,7 @@
           province: '广东省', city: '深圳市', district: '福田区',
           detailAddress: '新洲十一街万基商务大厦15层',
           source: '网络推广', sourceOther: '',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '系统演示',
           requirement: '全国网点一线收派员高温补贴清凉礼包与中秋福利集配方案对比。',
           contacts: [
@@ -2069,7 +2070,7 @@
           province: '广东省', city: '深圳市', district: '福田区',
           detailAddress: '深南中路2068号华能大厦36层',
           source: '展会活动', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '签约付款',
           requirement: '集团电力场站员工四季劳保及中秋慰问卡册定制。',
           contacts: [
@@ -2128,7 +2129,7 @@
           province: '广东省', city: '广州市', district: '黄埔区',
           detailAddress: '科学城科翔路11号南网基地B2栋',
           source: '自主拓展', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '签约付款',
           requirement: '机关工会会员节日慰问品线上自选商城（7档餐标兑换）。',
           contacts: [
@@ -2157,7 +2158,7 @@
           province: '广东省', city: '东莞市', district: '松山湖',
           detailAddress: '松山湖园区工业西路7号立讯总部',
           source: '展会活动', sourceOther: '',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '客户决策',
           requirement: '制造基地优秀班组长激励积分池与季度实物福利派发。',
           contacts: [
@@ -2214,7 +2215,7 @@
           province: '广东省', city: '广州市', district: '荔湾区',
           detailAddress: '沙面北街45号广药集团总部',
           source: '展会活动', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '系统演示',
           requirement: '下属12家子公司统一职工福利平台搭建与预算分账管理。',
           contacts: [
@@ -2242,7 +2243,7 @@
           province: '广东省', city: '深圳市', district: '南山区',
           detailAddress: '高新技术产业园区科技南十二路迈瑞大厦',
           source: '网络推广', sourceOther: '',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '需求沟通',
           requirement: '研发中心员工下午茶电子券及年度体检加项兑换包。',
           contacts: [
@@ -2272,7 +2273,7 @@
           province: '广东省', city: '深圳市', district: '南山区',
           detailAddress: '蛇口港湾大道2号中集研发中心',
           source: '自主拓展', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '合作谈判',
           requirement: '制造园区6,800名蓝领员工节日米面粮油提货券与宿舍直配服务。',
           contacts: [
@@ -2300,7 +2301,7 @@
           province: '广东省', city: '佛山市', district: '禅城区',
           detailAddress: '文沙路16号海天大厦',
           source: '展会活动', sourceOther: '',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '初步了解',
           requirement: '高明生产基地周年庆员工纪念品积分兑换需求摸底。',
           contacts: [
@@ -2330,7 +2331,7 @@
           province: '上海市', city: '上海市', district: '浦东新区',
           detailAddress: '东大名路666号上海建工大厦',
           source: '自主拓展', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '国央企', natureOther: '',
           stage: '签约付款',
           requirement: '长三角项目部员工防寒劳保及电影文体卡券统一发放平台。',
           // 联系电话 13823568899 与 KH202611007 重复
@@ -2390,7 +2391,7 @@
           province: '北京市', city: '北京市', district: '大兴区',
           detailAddress: '北京经济技术开发区西环中路12号',
           source: '其他', sourceOther: '行业协会推荐',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '签约付款',
           requirement: '北方产线员工家庭日积分礼包与数字文娱卡券集中采购。',
           contacts: [
@@ -2421,7 +2422,7 @@
           province: '四川省', city: '成都市', district: '高新区',
           detailAddress: '天府大道北段1700号环球中心E2座',
           source: '展会活动', sourceOther: '',
-          nature: '其他', natureOther: '国资参股合作社',
+          nature: '其他经营方', natureOther: '国资参股合作社',
           stage: '签约付款',
           requirement: '西南区职工节日福利商城SaaS部署及精选家电供应链接入。',
           contacts: [
@@ -2453,7 +2454,7 @@
           province: '广东省', city: '深圳市', district: '福田区',
           detailAddress: '新洲十一街万基商务大厦12层华南行政部',
           source: '网络推广', sourceOther: '',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '需求沟通',
           requirement: '早期官网留资咨询华南分拨中心员工生日蛋糕卡采购。',
           contacts: [
@@ -2484,7 +2485,7 @@
           province: '江苏省', city: '苏州市', district: '工业园区',
           detailAddress: '苏州大道东265号现代传媒广场21层',
           source: '网络推广', sourceOther: '',
-          nature: '大型集团', natureOther: '',
+          nature: '大型民营集团', natureOther: '',
           stage: '初步了解',
           requirement: '经销商答谢会伴手礼与积分兑换商城方案前期调研。',
           contacts: [
@@ -2544,7 +2545,7 @@
           province: '湖北省', city: '武汉市', district: '青山区',
           detailAddress: '厂前2号武钢办公大楼7层',
           source: '自主拓展', sourceOther: '',
-          nature: '国企集团', natureOther: '',
+          nature: '三产公司', natureOther: '',
           stage: '客户决策',
           requirement: '退休职工重阳节慰问礼包及在职员工生日电子提货券。',
           contacts: [
@@ -2721,8 +2722,8 @@
     }
 
     function formatNatureDisplay(cust) {
-      if (cust.nature === '其他' && cust.natureOther) {
-        return `其他（${cust.natureOther}）`;
+      if (cust.nature === NATURE_OTHER && cust.natureOther) {
+        return `${NATURE_OTHER}（${cust.natureOther}）`;
       }
       return cust.nature || '-';
     }
@@ -4139,7 +4140,7 @@
           </div>
           <div class="chart-card">
             <div class="chart-title"><span>企业性质分布</span></div>
-            <div class="chart-body">${buildDonutChartHtml(natureItems, ['#2F54EB', '#1B9AEE', '#52C41A', '#9254DE'])}</div>
+            <div class="chart-body">${buildDonutChartHtml(natureItems, ['#2F54EB', '#1B9AEE', '#13C2C2', '#52C41A', '#9254DE'])}</div>
           </div>
         </div>
 
@@ -4739,9 +4740,9 @@
 
       if (!NATURES.includes(f.nature)) {
         errs.nature = '企业性质字段填写规范：必选';
-      } else if (f.nature === '其他') {
+      } else if (f.nature === NATURE_OTHER) {
         const no = (f.natureOther || '').trim();
-        if (!no || no.length > 20) errs.natureOther = '其他企业性质字段填写规范：必填，20字以内';
+        if (!no || no.length > 20) errs.natureOther = '其他经营方字段填写规范：必填，20字以内';
       }
 
       if (!STAGES.includes(f.stage)) {
@@ -4805,7 +4806,7 @@
           source: f.source,
           sourceOther: f.source === '其他' ? f.sourceOther.trim() : '',
           nature: f.nature,
-          natureOther: f.nature === '其他' ? f.natureOther.trim() : '',
+          natureOther: f.nature === NATURE_OTHER ? f.natureOther.trim() : '',
           stage: f.stage,
           requirement: f.requirement.trim(),
           contacts: cleanContacts,
@@ -4849,7 +4850,7 @@
         recordDiff('公司地址', formatAddressDisplay(cust), [f.province, f.city, f.district].join('/'));
         recordDiff('详细地址', cust.detailAddress, f.detailAddress.trim());
         recordDiff('客户来源', formatSourceDisplay(cust), f.source === '其他' ? `其他（${f.sourceOther.trim()}）` : f.source);
-        recordDiff('企业性质', formatNatureDisplay(cust), f.nature === '其他' ? `其他（${f.natureOther.trim()}）` : f.nature);
+        recordDiff('企业性质', formatNatureDisplay(cust), f.nature === NATURE_OTHER ? `${NATURE_OTHER}（${f.natureOther.trim()}）` : f.nature);
         recordDiff('客户阶段', cust.stage, f.stage);
         recordDiff('需求描述', cust.requirement, f.requirement.trim());
 
@@ -4867,7 +4868,7 @@
         cust.source = f.source;
         cust.sourceOther = f.source === '其他' ? f.sourceOther.trim() : '';
         cust.nature = f.nature;
-        cust.natureOther = f.nature === '其他' ? f.natureOther.trim() : '';
+        cust.natureOther = f.nature === NATURE_OTHER ? f.natureOther.trim() : '';
         cust.stage = f.stage;
         cust.requirement = f.requirement.trim();
         cust.contacts = cleanContacts;
@@ -5032,9 +5033,9 @@
                       onChange: (val) => { syncCustomerFormDOMToDraft(); f.nature = val; delete errs.nature; delete errs.natureOther; renderApp(); }
                     })}
                   </div>
-                  ${f.nature === '其他' ? `
+                  ${f.nature === NATURE_OTHER ? `
                     <div style="flex:1.2;">
-                      <input class="ant-input ${errs.natureOther ? 'input-error' : ''}" id="cf_natureOther" maxlength="25" value="${escapeHtml(f.natureOther)}" placeholder="请输入具体企业性质（必填，20字以内）"
+                      <input class="ant-input ${errs.natureOther ? 'input-error' : ''}" id="cf_natureOther" maxlength="25" value="${escapeHtml(f.natureOther)}" placeholder="请输入具体经营方性质（必填，20字以内）"
                              oninput="onCustFieldInput('natureOther', this.value)" />
                     </div>
                   ` : ''}
@@ -5772,7 +5773,7 @@
                       <td style="font-weight:500;">${escapeHtml(r.companyName)}</td>
                       <td>${escapeHtml([r.province, r.city, r.district].join('/'))}</td>
                       <td>${escapeHtml(r.source === '其他' && r.sourceOther ? `其他(${r.sourceOther})` : r.source)}</td>
-                      <td>${escapeHtml(r.nature === '其他' && r.natureOther ? `其他(${r.natureOther})` : r.nature)}</td>
+                      <td>${escapeHtml(r.nature === NATURE_OTHER && r.natureOther ? `${NATURE_OTHER}(${r.natureOther})` : r.nature)}</td>
                       <td><span class="status-tag ${STAGE_TAG_CLASS[r.stage] || 'tag-blue'}">${escapeHtml(r.stage)}</span></td>
                       <td>${escapeHtml(r.contactName)}（${escapeHtml(r.contactPhone)}）</td>
                     </tr>
@@ -5807,8 +5808,8 @@
     function loadSampleImportBatch() {
       const rawMatrix = [
         ['公司名称*', '统一信用代码', '公司地址（省市区）*', '详细地址', '客户来源*', '企业性质*', '客户阶段*', '联系人姓名*', '联系人性别*', '联系电话*', '联系邮箱', '职位', '需求描述'],
-        ['中国平安人寿保险股份有限公司深圳分公司', '91440300745168231N', '广东省/深圳市/福田区', '益田路5033号平安金融中心42层', '展会活动', '大型集团', '需求沟通', '廖思远', '男', '13828806612', 'liaosy@pingan.com.cn', '内勤福利经理', '季度员工积分兑换及绩优代理人礼赠卡册'],
-        ['广东省交通集团有限公司工会', '91440000723849105H', '广东省/广州市/越秀区', '白云路27号广东交通大厦', '自主拓展', '国企集团', '初步了解', '陈映雪', '女', '13922458801', 'chenyx@gdcd.gov.cn', '工会专员', '高速路网一线收费站员工夏送清凉物资集配'],
+        ['中国平安人寿保险股份有限公司深圳分公司', '91440300745168231N', '广东省/深圳市/福田区', '益田路5033号平安金融中心42层', '展会活动', '大型民营集团', '需求沟通', '廖思远', '男', '13828806612', 'liaosy@pingan.com.cn', '内勤福利经理', '季度员工积分兑换及绩优代理人礼赠卡册'],
+        ['广东省交通集团有限公司工会', '91440000723849105H', '广东省/广州市/越秀区', '白云路27号广东交通大厦', '自主拓展', '国央企', '初步了解', '陈映雪', '女', '13922458801', 'chenyx@gdcd.gov.cn', '工会专员', '高速路网一线收费站员工夏送清凉物资集配'],
         ['杭州网易严选贸易有限公司礼业部', '91330108MA27X9912L', '浙江省/杭州市/滨江区', '网商路599号网易大厦二期', '行业峰会交流', '礼品商贸', '系统演示', '周子轩', '男', '13758219934', 'zhouzx@corp.netease.com', '渠道合作总监', '企业福利卡券双向供应链互采评估']
       ];
       validateAndSetImportedMatrix('淘福客CRM-客户批量导入数据(3条).xlsx', rawMatrix);
@@ -6004,23 +6005,23 @@
       return rows;
     }
 
-    function normalizeOtherEnumField(rawVal, stdOptions) {
+    function normalizeOtherEnumField(rawVal, stdOptions, otherLabel = '其他') {
       if (!rawVal) return { valid: false };
-      const nonOtherOpts = stdOptions.filter(o => o !== '其他');
+      const nonOtherOpts = stdOptions.filter(o => o !== otherLabel);
       if (nonOtherOpts.includes(rawVal)) {
         return { valid: true, value: rawVal, otherText: '' };
       }
-      if (rawVal === '其他') {
+      if (rawVal === otherLabel || rawVal === '其他') {
         return { valid: false, reason: 'other_empty' };
       }
       let custom = rawVal;
-      if (/^其他[：:\-\s(（]/.test(custom)) {
-        custom = custom.replace(/^其他[：:\-\s(（]+/, '').replace(/[)）]$/, '').trim();
+      if (/^(其他经营方|其他)[：:\-\s(（]/.test(custom)) {
+        custom = custom.replace(/^(其他经营方|其他)[：:\-\s(（]+/, '').replace(/[)）]$/, '').trim();
       }
       if (!custom || custom.length > 20) {
         return { valid: false };
       }
-      return { valid: true, value: '其他', otherText: custom };
+      return { valid: true, value: otherLabel, otherText: custom };
     }
 
     function validateAndSetImportedMatrix(fileName, rawRows) {
@@ -6073,7 +6074,7 @@
             const srcRes = normalizeOtherEnumField(sourceRaw, SOURCES);
             if (!srcRes.valid) errors.push(`第${r}行客户来源字段填写有误`);
 
-            const natRes = normalizeOtherEnumField(natureRaw, NATURES);
+            const natRes = normalizeOtherEnumField(natureRaw, NATURES, NATURE_OTHER);
             if (!natRes.valid) errors.push(`第${r}行企业性质字段填写有误`);
 
             if (!STAGES.includes(stageRaw)) errors.push(`第${r}行客户阶段字段填写有误`);
