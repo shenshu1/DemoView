@@ -1040,14 +1040,19 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 16px;
+    }
+    @media (max-width: 1200px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
     .kpi-card {
       background: #FFFFFF;
       border-radius: 4px;
-      padding: 20px 24px;
+      padding: 18px 20px;
       border: 1px solid transparent;
       cursor: pointer;
       transition: all 0.2s;
@@ -1581,6 +1586,7 @@
       kpiFollow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B9AEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>',
       kpiWarn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FA8C16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
       kpiNew: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F54EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>',
+      kpiStageUpdate: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#722ED1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>',
       kpiDeal: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52C41A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
     };
 
@@ -1903,6 +1909,8 @@
         endDate: '',
         // 工作台穿透附加过滤（点重置或×可清除）
         drillDept: '',
+        drillStageStart: '',
+        drillStageEnd: '',
         drillDealStart: '',
         drillDealEnd: ''
       },
@@ -3621,6 +3629,17 @@
       renderApp();
     }
 
+    function hasStageUpdateInRange(cust, startDate, endDate) {
+      return (cust.logs || []).some(lg => {
+        if (lg.field !== '客户阶段') return false;
+        const d = (lg.time || '').slice(0, 10);
+        if (!d) return false;
+        if (startDate && d < startDate) return false;
+        if (endDate && d > endDate) return false;
+        return true;
+      });
+    }
+
     // 工作台穿透下钻至「客户管理」（100% 保证条数对齐）
     function drillFromWorkbench(type, extra = {}) {
       if (!hasPerm('menu.customer')) return;
@@ -3637,6 +3656,8 @@
         startDate: '',
         endDate: '',
         drillDept: '',
+        drillStageStart: '',
+        drillStageEnd: '',
         drillDealStart: '',
         drillDealEnd: ''
       };
@@ -3663,6 +3684,9 @@
       } else if (type === 'new') {
         state.custFilter.startDate = state.wbFilter.startDate;
         state.custFilter.endDate = state.wbFilter.endDate;
+      } else if (type === 'stageUpdate') {
+        state.custFilter.drillStageStart = state.wbFilter.startDate;
+        state.custFilter.drillStageEnd = state.wbFilter.endDate;
       } else if (type === 'deal') {
         state.custFilter.stages = ['签约付款'];
         state.custFilter.drillDealStart = state.wbFilter.startDate;
@@ -3908,13 +3932,14 @@
       const scopedList = getWorkbenchScopedCustomers(isTeam);
       const { startDate, endDate } = state.wbFilter;
 
-      // 4 张核心指标卡口径
+      // 5 张核心指标卡口径
       const followingCount = scopedList.filter(c => FOLLOW_UP_STAGES.includes(c.stage)).length;
       const reclaimCount = scopedList.filter(c => isUpcomingReclaim(c)).length;
       const newCount = scopedList.filter(c => {
         const d = (c.createdAt || '').slice(0, 10);
         return (!startDate || d >= startDate) && (!endDate || d <= endDate);
       }).length;
+      const stageUpdateCount = scopedList.filter(c => hasStageUpdateInRange(c, startDate, endDate)).length;
       const dealCount = scopedList.filter(c => {
         if (c.stage !== '签约付款' || !c.dealAt) return false;
         const d = c.dealAt.slice(0, 10);
@@ -3999,6 +4024,7 @@
             const d = (c.createdAt || '').slice(0, 10);
             return (!startDate || d >= startDate) && (!endDate || d <= endDate);
           }).length;
+          const su = myCusts.filter(c => hasStageUpdateInRange(c, startDate, endDate)).length;
           const dl = myCusts.filter(c => {
             if (c.stage !== '签约付款' || !c.dealAt) return false;
             const d = c.dealAt.slice(0, 10);
@@ -4009,6 +4035,7 @@
             emp,
             followCount: flw,
             newCount: nw,
+            stageUpdateCount: su,
             dealCount: dl,
             rate
           };
@@ -4046,12 +4073,13 @@
                     <th>所属部门</th>
                     ${renderSortHeader('跟进中客户', 'followCount')}
                     ${renderSortHeader('新增客户', 'newCount')}
+                    ${renderSortHeader('阶段更新客户', 'stageUpdateCount')}
                     ${renderSortHeader('已成交客户', 'dealCount')}
                     ${renderSortHeader('成交率', 'rate')}
                   </tr>
                 </thead>
                 <tbody>
-                  ${rows.length === 0 ? `<tr><td colspan="6" style="text-align:center;color:var(--text-secondary);padding:32px;">暂无符合条件的数据</td></tr>` : rows.map(r => `
+                  ${rows.length === 0 ? `<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:32px;">暂无符合条件的数据</td></tr>` : rows.map(r => `
                     <tr>
                       <td>
                         <span style="font-weight:500;">${escapeHtml(r.emp.name)}</span>
@@ -4061,6 +4089,7 @@
                       <td style="color:var(--text-regular);">${escapeHtml(r.emp.dept)}</td>
                       <td><span class="op-link" style="font-weight:500;" onclick="drillFromWorkbench('following', { ownerName: '${escapeHtml(r.emp.name)}' })">${r.followCount}</span></td>
                       <td><span class="op-link" style="font-weight:500;" onclick="drillFromWorkbench('new', { ownerName: '${escapeHtml(r.emp.name)}' })">${r.newCount}</span></td>
+                      <td><span class="op-link" style="font-weight:500;" onclick="drillFromWorkbench('stageUpdate', { ownerName: '${escapeHtml(r.emp.name)}' })">${r.stageUpdateCount}</span></td>
                       <td><span class="op-link" style="font-weight:500;" onclick="drillFromWorkbench('deal', { ownerName: '${escapeHtml(r.emp.name)}' })">${r.dealCount}</span></td>
                       <td style="font-variant-numeric:tabular-nums;">${r.rate === 0 ? '0%' : r.rate.toFixed(1) + '%'}</td>
                     </tr>
@@ -4116,6 +4145,14 @@
             <div class="kpi-value" id="kpiValNew">${newCount}</div>
             <div class="kpi-sub">${startDate} 至 ${endDate}</div>
           </div>
+          <div class="kpi-card" onclick="drillFromWorkbench('stageUpdate')">
+            <div class="kpi-header">
+              <span>阶段更新客户</span>
+              <span class="kpi-icon-box" style="background:#F9F0FF;">${ICONS.kpiStageUpdate}</span>
+            </div>
+            <div class="kpi-value" id="kpiValStageUpdate">${stageUpdateCount}</div>
+            <div class="kpi-sub">${startDate} 至 ${endDate}</div>
+          </div>
           <div class="kpi-card" onclick="drillFromWorkbench('deal')">
             <div class="kpi-header">
               <span>已成交</span>
@@ -4169,6 +4206,9 @@
             const emp = state.employees.find(e => e.id === c.ownerId);
             if (!emp || emp.dept !== f.drillDept) return false;
           }
+          if (f.drillStageStart || f.drillStageEnd) {
+            if (!hasStageUpdateInRange(c, f.drillStageStart, f.drillStageEnd)) return false;
+          }
           if (f.drillDealStart || f.drillDealEnd) {
             if (c.stage !== '签约付款' || !c.dealAt) return false;
             const dd = c.dealAt.slice(0, 10);
@@ -4197,6 +4237,8 @@
         startDate: '',
         endDate: '',
         drillDept: '',
+        drillStageStart: '',
+        drillStageEnd: '',
         drillDealStart: '',
         drillDealEnd: ''
       };
@@ -4208,6 +4250,10 @@
 
     function clearDrillFilter(kind) {
       if (kind === 'dept') state.custFilter.drillDept = '';
+      if (kind === 'stageUpdate') {
+        state.custFilter.drillStageStart = '';
+        state.custFilter.drillStageEnd = '';
+      }
       if (kind === 'deal') {
         state.custFilter.drillDealStart = '';
         state.custFilter.drillDealEnd = '';
@@ -4286,7 +4332,7 @@
       const sourceOpts = SOURCES.map(s => ({ value: s, label: s }));
       const reclaimOpts = [{ value: '全部', label: '全部' }, { value: '即将回收', label: '即将回收' }];
 
-      const hasDrillTags = Boolean(f.drillDept || f.drillDealStart);
+      const hasDrillTags = Boolean(f.drillDept || f.drillStageStart || f.drillDealStart);
 
       return `
         <div class="search-card">
@@ -4375,6 +4421,7 @@
             <div class="drill-context-bar">
               <span>当前关联筛选：</span>
               ${f.drillDept ? `<span class="ant-tag">所属部门：${escapeHtml(f.drillDept)}<span class="ant-tag-close" onclick="clearDrillFilter('dept')">×</span></span>` : ''}
+              ${f.drillStageStart ? `<span class="ant-tag">阶段更新周期：${escapeHtml(f.drillStageStart)} 至 ${escapeHtml(f.drillStageEnd)}<span class="ant-tag-close" onclick="clearDrillFilter('stageUpdate')">×</span></span>` : ''}
               ${f.drillDealStart ? `<span class="ant-tag">成交周期：${escapeHtml(f.drillDealStart)} 至 ${escapeHtml(f.drillDealEnd)}<span class="ant-tag-close" onclick="clearDrillFilter('deal')">×</span></span>` : ''}
             </div>
           ` : ''}
