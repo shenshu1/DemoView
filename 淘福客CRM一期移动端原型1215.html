@@ -1626,23 +1626,26 @@ function chooseDay(day){
  }
  drawCalendar()
 }
-function webCustomerHeader(c){
+function webCustomerHeader(c,duplicate=false){
  const title=c?c.companyName:'编辑客户'
  return `<header><h2><button aria-label="返回" onclick="goBack()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h13M8 2L2 8l6 6"/></svg></button>${esc(title||'客户详情')}</h2>
- ${c?`<div>${esc(c.code)}</div>${stageTag(c.stage)}`:''}</header>`
+ ${c?`<div>${esc(c.code)}</div>${stageTag(c.stage)}${duplicate?' <span class="tag dup-tag">重复客户</span>':''}`:''}</header>`
 }
 function webCustomerDetail(c){
+ const dup=computeDuplicateInfo().byId[c.id]
+ const mark=(match,label='重复')=>match?` <span class="tag dup-tag">${label}</span>`:''
+ const hits={'公司名称':dup.companyDup,'统一信用代码':dup.creditDup}
  const days=getRemainingReclaimDays(c)
  const reclaim=c.stage==='签约付款'?'已成交，不自动回收':days==null?'-':days<0?'已逾期 '+Math.abs(days)+' 天':'剩余 '+days+' 天'
  const addr=[c.province,c.city,c.district,c.detailAddress].filter(Boolean).join(' / ')
  const fields=[['客户编码',c.code],['公司名称',c.companyName],['统一信用代码',c.creditCode],['负责人',c.ownerName],['创建人',c.creatorName],
  ['客户阶段',c.stage],['客户来源',formatSourceDisplay(c)],['企业性质',formatNatureDisplay(c)],['公司地址',addr],['创建时间',c.createdAt],['最近跟进时间',c.lastFollowUpAt],['自动回收',reclaim],['需求描述',c.requirement]]
- const rows=fields.map(([key,val])=>`<tr><th scope="row">${key}</th><td${key==='统一信用代码'?' class="credit-cell"':''}>${key==='客户阶段'?stageTag(val):esc(val||'-')}</td></tr>`).join('')
+ const rows=fields.map(([key,val])=>`<tr><th scope="row">${key}</th><td${key==='统一信用代码'?' class="credit-cell"':''}>${key==='客户阶段'?stageTag(val):esc(val||'-')}${mark(hits[key])}</td></tr>`).join('')
  const people=c.contacts.map(ct=>`<div class="web-person"><strong>${esc(ct.name||'-')}</strong> ${esc([ct.gender,ct.title].filter(Boolean).join(' · '))}
- <div>${esc([ct.phone,ct.email].filter(Boolean).join(' · ')||'-')}</div></div>`).join('')
+ <div>${esc(ct.phone||'')}${mark(dup.dupPhones.has((ct.phone||'').trim()),'电话重复')}${ct.phone&&ct.email?' · ':''}${esc(ct.email||'')}</div></div>`).join('')
  const logs=hasPerm('cust.viewLog')&&state.detailTab==='logs'
  const tab=(key,title,count)=>`<button role="tab" aria-selected="${logs===(key==='logs')}" onclick="state.detailTab='${key}';rerenderHere()">${title}（${count}）</button>`
- return `<section class="web-customer">${webCustomerHeader(c)}
+ return `<section class="web-customer">${webCustomerHeader(c,dup.hasAny)}
  <div class="card"><table aria-label="客户信息"><tbody>${rows}</tbody></table></div>
  <div class="card"><h3>联系人</h3>${people||renderEmpty('暂无联系人','')}</div>
  <div class="card"><div class="web-history" role="tablist">${tab('follow','跟进记录',c.followUps.length)}${hasPerm('cust.viewLog')?tab('logs','修改日志',c.logs.length):''}</div>
@@ -1771,16 +1774,16 @@ function customerList(pool){
 function renderCustomerCard(c,dup,pool){
  const g=group(),id=c.id,checked=g.selected.has(id)
  const open=`openCustomerDetail('${id}',${pool})`
- const check=`<button class="mark" role="checkbox" aria-label="选择${esc(c.companyName)}" aria-checked="${checked}" onclick="toggleSelection('${pool?'pool':'cust'}','${id}')"><span class="checkbox ${checked?'checked':''}">${checked?icon('check',14):''}</span></button>`
- const info=(key,v)=>`<div><span>${key}</span><strong>${esc(v||'—')}</strong></div>`
- const data=info('客户编号',c.code)+info('客户来源',formatSourceDisplay(c))+info('企业性质',formatNatureDisplay(c))+
+ const check=`<button class="mark" role="checkbox" aria-label="选择${esc(c.companyName||c.code)}" aria-checked="${checked}" onclick="toggleSelection('${pool?'pool':'cust'}','${id}')"><span class="checkbox ${checked?'checked':''}">${checked?icon('check',14):''}</span></button>`
+ const info=(key,v)=>`<div><span>${key}</span><strong>${esc(v??'')}</strong></div>`
+ const data=info('客户编号',c.code)+info('客户来源',c.source&&formatSourceDisplay(c))+info('企业性质',c.nature&&formatNatureDisplay(c))+
   info('客户阶段',c.stage)+(pool?info('原负责人',c.prevOwnerName)+info('入公海原因',c.poolReason):info('负责人',c.ownerName))
- const footer=pool?info('入公海时间',c.poolEnteredAt?.slice(5,16)):info('最近跟进',c.lastFollowUpAt?.slice(5,16)||'暂无跟进')
+ const footer=pool?info('入公海时间',c.poolEnteredAt?.slice(5,16)):info('最近跟进',c.lastFollowUpAt?.slice(5,16))
  const edit=!pool&&hasPerm('cust.edit')?`<button class="btn edit-card" onclick="openCustomerForm('${id}')">编辑</button>`:''
  const action=hasPerm(pool?'pool.claim':'cust.followup')?
   `<button class="btn primary" onclick="${pool?`claimPoolCustomers(['${id}'])`:`openFollowUp('${id}')`}">${pool?'认领':'跟进'}</button>`:''
  return `<article class="card record ${pool?'pool-record ':'private-record '}${checked?'chosen':''}" onclick="if(!event.target.closest('button'))${open}">
- <div class="record-title">${check}<button class="company" onclick="${open}">${esc(c.companyName)}</button>
+ <div class="record-title">${check}<button class="company" aria-label="查看${esc(c.companyName||c.code)}" onclick="${open}">${esc(c.companyName)}</button>
  ${dup?.hasAny?`<button class="tag dup-tag" onclick="showDuplicates('${id}')">重复</button>`:''}</div>
  <div class="facts">${data}</div><div class="record-foot">${footer}${edit}${action}</div></article>`
 }
@@ -1851,7 +1854,7 @@ function saveCustomerForm(reason=""){if(!validateCustomerForm()){renderApp();set
 function confirmLeaveForm(){openDialog('确认取消编辑？','客户信息未保存，是否确认取消？',()=>{const edit=state.customerView==='edit';state.customerView='list';state.form=null;state.activeId=null;renderApp();if(edit)box('main').scrollTop=state.cust.backY||0},true,'确认取消')}
 function renderCustomerDetail(isPool){const c=customerById(state.activeId);if(!c)return renderEmpty('客户不存在','该客户可能已被删除');if(!isPool)return webCustomerDetail(c);const d=computeDuplicateInfo().byId[c.id],tabs=isPool?['base','follow','logs']:['base','follow',...(hasPerm('cust.viewLog')?['logs']:[])];let h='<div class="detail-head">'+(isPool?'<span class="tag tag-orange">公海客户</span>':'')+(d&&d.hasAny?'<button class="alert-bar" style="width:100%;text-align:left;border-left:0;border-right:0;border-top:0" onclick="showDuplicates(\''+c.id+'\')">'+icon('info',16)+'<span>重复客户</span></button>':'')+'<div class="detail-title">'+esc(c.companyName)+'</div><div class="row wrap">'+stageTag(c.stage)+'<span class="small muted">'+esc(c.code)+'</span></div><div class="recycle-status '+(isUpcomingReclaim(c)?'warn':c.stage==='签约付款'?'done':'')+'">'+(isPool?'原负责人：'+esc(c.prevOwnerName)+' · 入公海：'+esc(c.poolEnteredAt):'当前负责人：'+esc(c.ownerName)+' · '+esc(c.stage==='签约付款'?'已成交':getRemainingReclaimDays(c)<0?'已逾期 '+Math.abs(getRemainingReclaimDays(c))+' 天':'距自动回收 '+getRemainingReclaimDays(c)+' 天'))+'</div>'+(isPool?'<div class="tiny muted mt8">入公海原因：'+esc(c.poolReason||'-')+'</div>':'')+'</div><div class="sticky-tabs">'+tabs.map(t=>'<button class="sticky-tab '+(state.detailTab===t?'active':'')+'" onclick="setDetailTab(\''+t+'\')">'+({base:'基础信息',follow:'跟进记录',logs:'修改日志'}[t])+(t==='follow'?' ('+c.followUps.length+')':'')+'</button>').join('')+'</div>';if(state.detailTab==='base')h+=renderDetailBase(c,isPool);else if(state.detailTab==='follow')h+=renderTimeline(c.followUps);else h+=renderLogs(c.logs);return h}
 function setDetailTab(t){state.detailTab=t;renderApp()}
-function renderDetailBase(c,isPool){const d=computeDuplicateInfo().byId[c.id];const item=(label,value,dup=false)=>'<div class="desc-item"><div class="desc-label">'+label+'</div><div class="desc-value">'+esc(value||'-')+(dup?' <span class="tag dup-tag">重复</span>':'')+'</div></div>';let h='<div class="desc-list">'+item('客户编码',c.code)+item('公司名称',c.companyName,d&&d.companyDup)+item('统一信用代码',c.creditCode,d&&d.creditDup)+item('公司地址',formatAddressDisplay(c))+item('详细地址',c.detailAddress)+item('客户来源',formatSourceDisplay(c))+item('企业性质',formatNatureDisplay(c))+item('客户阶段',c.stage)+(isPool?item('原负责人',c.prevOwnerName)+item('入公海时间',c.poolEnteredAt)+item('入公海原因',c.poolReason):item('负责人',c.ownerName))+item('需求描述',c.requirement)+item('创建人',c.creatorName)+item('创建时间',c.createdAt)+item('最近跟进时间',c.lastFollowUpAt)+'</div><div class="section-title mt12">联系人（'+c.contacts.length+'）</div>'+c.contacts.map(ct=>'<div class="contact-detail"><div class="between"><b>'+esc(ct.name)+'</b><span class="tag tag-grey">'+esc(ct.gender)+'</span></div><div class="small regular mt8">'+esc(ct.title||'职位未填写')+'</div><div class="between mt8"><button class="phone-link" onclick="dialPhone(\''+esc(ct.phone)+'\')">'+icon('phone',15)+esc(ct.phone)+'</button>'+(d&&d.dupPhones.has(ct.phone)?'<span class="tag dup-tag">重复</span>':'')+'</div><div class="tiny muted mt8">'+esc(ct.email||'邮箱未填写')+'</div></div>').join('');return h}
+function renderDetailBase(c,isPool){const d=computeDuplicateInfo().byId[c.id];const item=(label,value,dup=false)=>'<div class="desc-item"><div class="desc-label">'+label+'</div><div class="desc-value">'+esc(value||'-')+(dup?' <span class="tag dup-tag">重复</span>':'')+'</div></div>';let h='<div class="desc-list">'+item('客户编码',c.code)+item('公司名称',c.companyName,d&&d.companyDup)+item('统一信用代码',c.creditCode,d&&d.creditDup)+item('公司地址',formatAddressDisplay(c))+item('详细地址',c.detailAddress)+item('客户来源',formatSourceDisplay(c))+item('企业性质',formatNatureDisplay(c))+item('客户阶段',c.stage)+(isPool?item('原负责人',c.prevOwnerName)+item('入公海时间',c.poolEnteredAt)+item('入公海原因',c.poolReason):item('负责人',c.ownerName))+item('需求描述',c.requirement)+item('创建人',c.creatorName)+item('创建时间',c.createdAt)+item('最近跟进时间',c.lastFollowUpAt)+'</div><div class="section-title mt12">联系人（'+c.contacts.length+'）</div>'+c.contacts.map(ct=>'<div class="contact-detail"><div class="between"><b>'+esc(ct.name)+'</b><span class="tag tag-grey">'+esc(ct.gender)+'</span></div><div class="small regular mt8">'+esc(ct.title||'职位未填写')+'</div><div class="between mt8"><button class="phone-link" onclick="dialPhone(\''+esc(ct.phone)+'\')">'+icon('phone',15)+esc(ct.phone)+'</button>'+(d&&d.dupPhones.has((ct.phone||'').trim())?'<span class="tag dup-tag">电话重复</span>':'')+'</div><div class="tiny muted mt8">'+esc(ct.email||'邮箱未填写')+'</div></div>').join('');return h}
 function renderTimeline(items){return items&&items.length?'<div class="timeline">'+items.map(f=>'<div class="timeline-item"><i class="timeline-dot"></i><div class="timeline-meta"><span class="timeline-author">'+esc(f.author)+'</span><span>'+esc(f.time)+'</span></div><div class="mt8">'+stageTag(f.stage)+'</div><div class="timeline-content">'+esc(f.content)+'</div></div>').join('')+'</div>':renderEmpty('暂无跟进记录','')}
 function renderLogs(logs){return logs&&logs.length?'<div class="timeline">'+logs.map(l=>'<div class="timeline-item"><i class="timeline-dot"></i><div class="timeline-meta"><span class="timeline-author">'+esc(l.operator)+'</span><span>'+esc(l.time)+'</span></div><div class="timeline-content"><b>'+esc(l.field)+'</b><div class="mt8"><span class="diff-old">'+esc(l.oldVal||'-')+'</span> → <span class="diff-new">'+esc(l.newVal||'-')+'</span></div></div></div>').join('')+'</div>':renderEmpty('暂无修改日志','')}
 function dialPhone(phone){openActionSheet('联系电话 '+phone,[{label:'拨打 '+phone,action:()=>toast(''+phone)}])}
@@ -1887,7 +1890,7 @@ function claimPoolCustomers(ids){
  const customers=ids.map(customerById)
  const allowed=()=>hasPerm('pool.claim')&&customers.every(c=>c&&!c.deleted&&c.pool==='public')
  if(!ids.length||!allowed())return
- const target=customers.length===1?'<span style="overflow-wrap:anywhere">「'+esc(customers[0].companyName)+'」</span>':'所选的 <b>'+customers.length+'</b> 个客户'
+ const target=customers.length===1?(customers[0].companyName?.trim()?'<span style="overflow-wrap:anywhere">「'+esc(customers[0].companyName)+'」</span>':'该客户'):'所选的 <b>'+customers.length+'</b> 个客户'
  openDialog('确认认领客户？','将'+target+'认领至「'+esc(currentUser().name)+'」名下。',()=>{
   if(!allowed()){toast('无法认领，请刷新后重试');return}
   customers.forEach(c=>{
