@@ -118,19 +118,18 @@ button:active:not(:disabled){filter:brightness(.95)}
 .customer-tools .muted{margin-right:auto;white-space:nowrap;font-size:13px}
 .customer-tools .list-toolbar{margin:0;min-height:32px;justify-content:space-between}
 .customer-actions{display:flex;align-items:center;margin-left:auto;gap:6px}
-.customer-actions button,.cust-pager button,.cust-pager select{border:1px solid var(--input);background:white;color:var(--text);border-radius:var(--control-radius);padding:0 12px;min-height:32px;white-space:nowrap;font:inherit}
+.customer-actions button,.cust-pager button{border:1px solid var(--input);background:white;color:var(--text);border-radius:var(--control-radius);padding:0 12px;min-height:32px;white-space:nowrap;font:inherit}
 .customer-actions button.danger{color:var(--danger);border-color:var(--danger)}
 .customer-actions button:disabled,.cust-pager button:disabled{background:var(--page);color:var(--disabled);border-color:var(--input);opacity:1}
 .customer-tools .page-all{display:flex;align-items:center;font-size:13px;background:none;border:0;white-space:nowrap;gap:6px;min-height:32px}
 .customer-tools .checkbox,.record .checkbox{border-radius:var(--control-radius);width:17px;height:17px}
 .customer-tools .partial:after{content:"";width:9px;height:9px;background:var(--primary)}
 .record.chosen{box-shadow:inset 0 0 0 1px var(--primary)}
-.cust-pager{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap;font-size:14px;padding:14px 12px;background:var(--card);border-radius:var(--panel-radius);color:var(--text);font-variant-numeric:tabular-nums}
-.cust-pager .page-total{margin-right:3px;white-space:nowrap}
-.cust-pager select{padding:0 7px;min-height:30px;border-radius:var(--control-radius)}
-.cust-pager button{display:grid;place-items:center;min-width:28px;min-height:30px;padding:0 4px;border-color:transparent}
-.cust-pager button:disabled{background:var(--card);border-color:transparent;color:var(--disabled)}
-.cust-pager button[aria-current]{color:var(--primary);border-color:var(--primary);font-weight:600}
+.cust-pager{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:14px;padding:12px 16px;background:var(--card);border-radius:var(--panel-radius);color:var(--text);font-variant-numeric:tabular-nums}
+.cust-pager button{height:32px;padding:0 14px}
+.cust-pager input{width:var(--page-width,44px);min-width:44px;height:32px;padding:0 4px;text-align:center;font:inherit;font-size:16px;border:1px solid var(--input);border-radius:var(--control-radius);color:inherit;background:white}
+.cust-pager input:focus{border-color:var(--primary)}
+.cust-pager .page-count{white-space:nowrap}
 .customer-actions button{padding:0 10px;font-size:13px;line-height:20px}
 .customer-tools.sea .customer-actions button{padding:0 12px}
 .customer-tools.sea .muted{font-size:12px}
@@ -140,9 +139,8 @@ button:active:not(:disabled){filter:brightness(.95)}
 .record:is(.private-record,.pool-record) :is(.facts,.record-foot)>div{gap:8px}
 .record:is(.private-record,.pool-record) .facts strong{min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
 @media(max-width:370px){
- .cust-pager{gap:2px;font-size:13px;padding:12px 5px}
- .cust-pager button{min-width:24px;padding:0 2px}
- .cust-pager select{padding-inline:3px}
+ .cust-pager{gap:8px;padding:12px 10px}
+ .cust-pager button{padding-inline:10px}
  .record:is(.private-record,.pool-record) .facts{column-gap:8px}
  .record:is(.private-record,.pool-record) :is(.facts,.record-foot)>div{gap:5px}
 }
@@ -247,7 +245,7 @@ button:active:not(:disabled){filter:brightness(.95)}
 
 /* 淘福客管理系统设计规范 V1.0 · 移动端组件状态 */
 :where(input,textarea,select){accent-color:var(--primary)}
-.q-field>input:focus,.cust-pager select:focus-visible{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--focus-ring)}
+.q-field>input:focus,.cust-pager input:focus-visible{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px var(--focus-ring)}
 .r-title,.team-summary h3,.rule-page h3,.section-title{position:relative}
 .r-title{padding-left:26px}
 .team-summary h3,.section-title{padding-left:10px}
@@ -1131,10 +1129,10 @@ function icon(name,size=20){const paths={person:'<circle cx="12" cy="8" r="5"/><
 const state={
  route:'workbench',workbenchView:'personal',customerView:'list',poolView:'list',settingsView:'staff',detailTab:'base',activeId:null,
  rules:{reclaimDays:30,remindDays:7,effectiveAt:'2026-12-08 00:30:00'},pendingRules:null,
- wb:{page:1,pageSize:10,preset:'month',custom:getPresetRange('month'),...getPresetRange('month'),dept:'',ownerId:'',sortKey:'deals',sortDir:'desc',chartFocus:''},
- cust:{search:'',filters:blankFilters(),drill:[],page:1,pageSize:10,selected:new Set()},
- pool:{search:'',filters:blankFilters(),page:1,pageSize:10,selected:new Set()},
- staff:{search:'',filters:{dept:'',status:'在职',roles:[]},page:1,pageSize:10,selected:new Set()},
+ wb:{page:1,preset:'month',custom:getPresetRange('month'),...getPresetRange('month'),dept:'',ownerId:'',sortKey:'deals',sortDir:'desc',chartFocus:''},
+ cust:{search:'',filters:blankFilters(),drill:[],page:1,selected:new Set()},
+ pool:{search:'',filters:blankFilters(),page:1,selected:new Set()},
+ staff:{search:'',filters:{dept:'',status:'在职',roles:[]},page:1,selected:new Set()},
  employees:[
  {id:'emp_00',name:'周志航',managerId:'',managerName:'-',dept:'淘福客事业部',title:'业务线负责人',status:'在职',roles:['业务线主管','公海管理员']},
  {id:'emp_01',name:'刘瑞辰',managerId:'emp_00',managerName:'周志航',dept:'产品组',title:'产品负责人',status:'在职',roles:['系统管理员']},
@@ -1404,19 +1402,18 @@ function renderTeamSummary(list){
   return {e,following:k.following.length,added:k.added.length,updated:k.updated.length,deals:k.deals.length,rate:own.length?k.deals.length*100/own.length:0}
  }).sort((a,b)=>(a[sortKey]-b[sortKey])*(sortDir==='asc'?1:-1))
 
- const {pageSize}=state.wb,pages=Math.max(1,Math.ceil(rows.length/pageSize))
- const page=Math.min(state.wb.page,pages)
+ const {items,pages}=listPage(rows,state.wb),page=state.wb.page
  const columns=Object.entries(summaryLabels)
  const headers=columns.map(([key,label])=>{
   const sort=key===sortKey?(sortDir==='asc'?'ascending':'descending'):'none'
   return `<th scope="col" aria-sort="${sort}"><button onclick="sortSummary('${key}')">${label}<i aria-hidden="true"></i></button></th>`
  }).join('')
- const body=rows.slice((page-1)*pageSize,page*pageSize).map(r=>{
+ const body=items.map(r=>{
   const name=esc(r.e.name)
   const cells=columns.map(([key,label])=>`<td>${key==='rate'?(Math.round(r.rate*10)/10+'%'):`<button aria-label="${name}，${label} ${r[key]}" onclick="drillKpi('${key}','${r.e.id}')">${r[key]}</button>`}</td>`).join('')
   return `<tr><td title="${name}">${name}</td>${cells}</tr>`
  }).join('')
- const pager=listPager('员工工作汇总',page,pageSize,pages,rows.length,true)
+ const pager=listPager('员工工作汇总',page,pages,true)
  const widths=[68,88,76,101,88,68]
  return `<section class="card team-summary"><header><h3>员工工作汇总</h3><div class="cycle">统计周期：${[state.wb.start,state.wb.end].map(date=>'<span class="century">'+date.slice(0,2)+'</span>'+date.slice(2)).join(' 至 ')}</div></header>
  <div id="teamScroll"><table aria-label="员工工作汇总" style="width:${widths.reduce((a,b)=>a+b)}px"><colgroup>${widths.map(w=>`<col style="width:${w}px">`).join('')}</colgroup>
@@ -1428,9 +1425,9 @@ function sortSummary(key){
  w.sortKey=key
  updateSummary(1)
 }
-function updateSummary(page,size=state.wb.pageSize){
+function updateSummary(page){
  const x=box('teamScroll').scrollLeft
- Object.assign(state.wb,{page,pageSize:size})
+ state.wb.page=page
  document.querySelector('.team-summary').outerHTML=renderTeamSummary(getWorkbenchCustomers())
  box('teamScroll').scrollLeft=x
  if(document.querySelector('.team-summary').getBoundingClientRect().top<box('main').getBoundingClientRect().top)
@@ -1712,15 +1709,16 @@ function renderCustomer(){
  return customerList(false)
 }
 function renderPool(){return state.poolView==='detail'?renderCustomerDetail(true):customerList(true)}
+const MOBILE_PAGE_SIZE=10
 function listPage(rows,g=group()){
- const pages=Math.max(1,Math.ceil(rows.length/g.pageSize))
+ const pages=Math.max(1,Math.ceil(rows.length/MOBILE_PAGE_SIZE))
  g.page=Math.max(1,Math.min(g.page,pages))
- const start=(g.page-1)*g.pageSize
- return {items:rows.slice(start,start+g.pageSize),pages}
+ const start=(g.page-1)*MOBILE_PAGE_SIZE
+ return {items:rows.slice(start,start+MOBILE_PAGE_SIZE),pages}
 }
-function turnListPage(page,size){
+function turnListPage(page){
  const g=state.route==='settings'?state.staff:group()
- Object.assign(g,{page,pageSize:size??g.pageSize})
+ g.page=page
  g.selected.clear()
  renderApp()
  document.querySelector('.customer-tools')?.scrollIntoView({block:'start'})
@@ -1752,24 +1750,33 @@ function batchPoolAction(key){
  const action={claim:claimPoolCustomers,assign:openPoolAssign,remove:removePoolCustomers}[key]
  if(action)action(ids)
 }
-function listPager(label,page,pageSize,pages,total,summary=false){
+function commitPage(input){
+ const raw=input.value.trim(),current=Number(input.defaultValue),last=Number(input.dataset.last)
+ const next=/^\d+$/.test(raw)?Math.min(last,Math.max(1,Number(raw))):current
+ input.value=String(current)
+ if(next===current)return
+ if(input.closest('.summary-pager'))updateSummary(next)
+ else turnListPage(next)
+}
+function listPager(label,page,pages,summary=false){
  const turn=summary?'updateSummary':'turnListPage'
- const first=Math.max(1,Math.min(page-1,pages-2))
- const nums=Array.from({length:Math.min(3,pages)},(_,i)=>first+i).map(p=>
-  `<button aria-label="第 ${p} 页" ${p===page?'aria-current="page"':''} onclick="${turn}(${p})">${p}</button>`).join('')
- const numbers=`<button aria-label="上一页" onclick="${turn}(${page-1})" ${page<=1?'disabled':''}>${icon('back',16)}</button>
- ${nums}
- <button aria-label="下一页" onclick="${turn}(${page+1})" ${page>=pages?'disabled':''}>${icon('right',16)}</button>`
- const size=`<select aria-label="每页条数" onchange="${turn}(1,Number(this.value))">${[10,20,50,100].map(n=>`<option value="${n}" ${n===pageSize?'selected':''}>${n} 条/页</option>`).join('')}</select>`
+ const button=(text,step,disabled)=>`<button type="button" aria-label="${text}" ${disabled?'disabled':''}
+  onpointerdown="event.preventDefault()" onclick="${turn}(${page+step})">${text}</button>`
  return `<nav class="cust-pager${summary?' summary-pager':''}" aria-label="${label}分页">
- <span class="page-total">共 ${total} 条</span>
- ${numbers}${size}</nav>`
+ ${button('上一页',-1,page<=1)}
+ <input type="text" aria-label="当前页" inputmode="numeric" enterkeyhint="go" autocomplete="off"
+  value="${page}" data-last="${pages}" style="--page-width:${Math.max(44,12+String(pages).length*10)}px"
+  onfocus="this.select()" onkeydown="if(event.key==='Escape')this.value=this.defaultValue;if(event.key==='Enter'||event.key==='Escape'){event.preventDefault();this.blur()}"
+  onblur="if(event.relatedTarget?.closest('.cust-pager')===this.parentElement)this.value=this.defaultValue;else commitPage(this)">
+ <span class="page-count" aria-label="共 ${pages} 页">/　${pages}</span>
+ ${button('下一页',1,page>=pages)}
+ </nav>`
 }
 function customerList(pool){
  const g=group(),rows=pool?getFilteredPoolCustomers():getFilteredPrivateCustomers(),dup=computeDuplicateInfo().byId
  const {items,pages}=listPage(rows)
  return renderQuery(pool)+(g.drill?.length?`<button class="return-link" onclick="clearDrill()">${icon('back',15)}${g.drill.map(esc).join(' · ')}</button>`:'')+
- listTools(pool?'pool':'cust',items)+(items.length?items.map(c=>renderCustomerCard(c,dup[c.id],pool)).join(''):renderEmpty('暂无符合条件的客户',''))+listPager(pool?'公海':'客户',g.page,g.pageSize,pages,rows.length)
+ listTools(pool?'pool':'cust',items)+(items.length?items.map(c=>renderCustomerCard(c,dup[c.id],pool)).join(''):renderEmpty('暂无符合条件的客户',''))+listPager(pool?'公海':'客户',g.page,pages)
 }
 function renderCustomerCard(c,dup,pool){
  const g=group(),id=c.id,checked=g.selected.has(id)
@@ -1993,7 +2000,7 @@ function renderStaff(){
  const selectable=items.filter(e=>e.status==='在职')
  return staffQuery()+listTools('staff',selectable)+
  (items.length?items.map(renderStaffCard).join(''):renderEmpty('暂无数据',''))+
- listPager('人员管理',g.page,g.pageSize,pages,rows.length)
+ listPager('人员管理',g.page,pages)
 }
 function renderStaffCard(e){
  const active=e.status==='在职',checked=active&&state.staff.selected.has(e.id)
