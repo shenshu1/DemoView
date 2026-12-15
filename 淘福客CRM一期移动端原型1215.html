@@ -134,15 +134,7 @@ button:active:not(:disabled){filter:brightness(.95)}
 .customer-actions button{padding:0 10px;font-size:13px;line-height:20px}
 .customer-tools.sea .customer-actions button{padding:0 12px}
 .customer-tools.sea .muted{font-size:12px}
-.cust-pager.summary-pager{margin-inline:-6px;gap:5px 3px;font-size:13px;padding:12px 0 0}
-.summary-pager .page-total{margin:0 3px 0 0}
-.summary-pager .page-numbers,.summary-pager .page-options,.summary-pager label{display:flex;align-items:center;white-space:nowrap;gap:3px}
-.summary-pager .page-numbers{gap:1px}
-.summary-pager button{min-width:25px;padding:0 2px}
-.summary-pager select{padding:0 3px}
-.summary-pager .page-options{gap:8px}
-.summary-pager input{width:38px;height:30px;border:1px solid var(--input);border-radius:var(--control-radius);text-align:center;font-size:16px;color:inherit;padding:0}
-.summary-pager input:focus{outline:1px solid var(--primary);border-color:var(--primary)}
+.cust-pager.summary-pager{padding:12px 0 0}
 .record:is(.private-record,.pool-record) .facts{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
 .record:is(.private-record,.pool-record) .facts>div:first-child,.pool-record .facts>div:last-child{grid-column:1/-1}
 .record:is(.private-record,.pool-record) :is(.facts,.record-foot)>div{gap:8px}
@@ -1381,13 +1373,6 @@ function sortSummary(key){
  w.sortKey=key
  updateSummary(1)
 }
-function jumpSummary(input,pages){
- const value=input.value.trim()
- input.value=''
- if(!/^\d+$/.test(value))return
- const page=Math.max(1,Math.min(pages,Number(value)))
- if(page!==state.wb.page)updateSummary(page)
-}
 function updateSummary(page,size=state.wb.pageSize){
  const x=box('teamScroll').scrollLeft
  Object.assign(state.wb,{page,pageSize:size})
@@ -1641,10 +1626,9 @@ function listPager(label,page,pageSize,pages,total,summary=false){
  ${nums}
  <button aria-label="下一页" onclick="${turn}(${page+1})" ${page>=pages?'disabled':''}>${icon('right',16)}</button>`
  const size=`<select aria-label="每页条数" onchange="${turn}(1,Number(this.value))">${[10,20,50,100].map(n=>`<option value="${n}" ${n===pageSize?'selected':''}>${n} 条/页</option>`).join('')}</select>`
- const jump=`<label>跳至<input aria-label="跳转页码" inputmode="numeric" enterkeyhint="go" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();jumpSummary(this,${pages});this.blur()}" onblur="if(!event.relatedTarget?.closest('.summary-pager'))jumpSummary(this,${pages});else this.value=''">页</label>`
  return `<nav class="cust-pager${summary?' summary-pager':''}" aria-label="${label}分页">
  <span class="page-total">共 ${total} 条</span>
- ${summary?`<div class="page-numbers">${numbers}</div><div class="page-options">${size}${jump}</div>`:numbers+size}</nav>`
+ ${numbers}${size}</nav>`
 }
 function customerList(pool){
  const g=group(),rows=pool?getFilteredPoolCustomers():getFilteredPrivateCustomers(),dup=computeDuplicateInfo().byId
